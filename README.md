@@ -1,3 +1,5 @@
+![Graphek Cookie Consent. Free. Lightweight. On your own server.](.wordpress-org/banner-1544x500.png)
+
 # Graphek Cookie Consent
 
 A free, lightweight cookie consent banner for WordPress that runs on your own server. It holds back scripts, videos and maps until the visitor agrees, built for the consent rules of the GDPR (DSGVO) and the ePrivacy Directive.
