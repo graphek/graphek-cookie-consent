@@ -75,14 +75,7 @@ final class ConsentMode {
 
 		$code .= self::stored_update( $settings, $data );
 
-		// The id keeps the output buffer from blocking the script; data-cfasync: see Optimizers.
-		wp_print_inline_script_tag(
-			$code,
-			array(
-				'id'           => 'graphek-cookie-consent-consent-mode',
-				'data-cfasync' => 'false',
-			)
-		);
+		InlineScript::print( 'consent-mode', $code );
 	}
 
 	/**
@@ -95,13 +88,9 @@ final class ConsentMode {
 	 * @param array{categories: array<string, array<int, string>>, defaults: array<string, string>} $data     Consent Mode data.
 	 */
 	private static function stored_update( array $settings, array $data ): string {
-		$file = GRAPHEK_CC_DIR . 'src/frontend/consent-mode-stored.js';
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
-		$code = is_readable( $file ) ? (string) file_get_contents( $file ) : '';
-		$code = strstr( $code, 'function graphekCcStoredConsent' );
+		$source = InlineScript::source( 'stored-consent', 'consent-mode-stored' );
 
-		// The doc comment above the function stays in the source file only.
-		if ( false === $code ) {
+		if ( '' === $source ) {
 			return '';
 		}
 
@@ -114,7 +103,7 @@ final class ConsentMode {
 			)
 		);
 
-		return $code . "\ngraphekCcStoredConsent(" . $config . ");\n";
+		return $source . 'graphekCcStoredConsent(' . $config . ");\n";
 	}
 
 	/**

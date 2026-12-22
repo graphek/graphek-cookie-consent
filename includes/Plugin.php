@@ -21,6 +21,7 @@ use Graphek\CookieConsent\Frontend\ConfigBuilder;
 use Graphek\CookieConsent\Frontend\ConsentMode;
 use Graphek\CookieConsent\Frontend\CookieList;
 use Graphek\CookieConsent\Frontend\Frontend;
+use Graphek\CookieConsent\Frontend\LegacyCookie;
 use Graphek\CookieConsent\Frontend\Optimizers;
 use Graphek\CookieConsent\Frontend\SettingsLink;
 use Graphek\CookieConsent\I18n\Languages;
@@ -93,6 +94,7 @@ final class Plugin {
 
 		( new Frontend( $settings, new ConfigBuilder(), $output_buffer ) )->register();
 		( new Optimizers() )->register();
+		( new LegacyCookie( $settings ) )->register();
 		( new ConsentMode( $settings ) )->register();
 		( new Snippets( $settings ) )->register();
 		$output_buffer->register();

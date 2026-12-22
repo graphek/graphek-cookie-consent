@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Graphek Cookie Consent 0.1.5\n"
+"Project-Id-Version: Graphek Cookie Consent 0.1.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/graphek-cookie-consent\n"
-"POT-Creation-Date: 2026-12-22T13:40:48+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:34:57+00:00\n"
 "PO-Revision-Date: 2026-12-16 15:00+0000\n"
 "Last-Translator: Graphek\n"
 "Language-Team: Graphek\n"
@@ -1130,159 +1130,159 @@ msgstr "USA (Zendesk, Inc.). Zendesk, Inc. ist nach dem EU-U.S. Data Privacy Fra
 msgid "Protects forms against bots with a computing puzzle. Friendly Captcha states that it needs no consent banner, so it is not blocked."
 msgstr "Schützt Formulare mit einer Rechenaufgabe vor Bots. Laut Friendly Captcha ist dafür kein Consent-Banner nötig, daher wird es nicht blockiert."
 
-#: includes/Settings/Defaults.php:262
+#: includes/Settings/Defaults.php:270
 msgctxt "cookie category"
 msgid "Strictly necessary"
 msgstr "Notwendig"
 
-#: includes/Settings/Defaults.php:263
+#: includes/Settings/Defaults.php:271
 msgid "These cookies are required for the website to work, for example to store your cookie choice. They cannot be disabled."
 msgstr "Diese Cookies sind für den Betrieb der Website erforderlich, zum Beispiel um Ihre Cookie-Auswahl zu speichern. Sie lassen sich nicht deaktivieren."
 
-#: includes/Settings/Defaults.php:266
+#: includes/Settings/Defaults.php:274
 msgctxt "cookie category"
 msgid "Analytics"
 msgstr "Statistik"
 
-#: includes/Settings/Defaults.php:267
+#: includes/Settings/Defaults.php:275
 msgid "These services help us understand how visitors use the website. The data is evaluated in aggregated form."
 msgstr "Diese Dienste helfen uns zu verstehen, wie Besucher die Website nutzen. Die Daten werden zusammengefasst ausgewertet."
 
-#: includes/Settings/Defaults.php:270
+#: includes/Settings/Defaults.php:278
 msgctxt "cookie category"
 msgid "Marketing"
 msgstr "Marketing"
 
-#: includes/Settings/Defaults.php:271
+#: includes/Settings/Defaults.php:279
 msgid "These services are used to measure advertising and make it more relevant."
 msgstr "Diese Dienste werden genutzt, um Werbung zu messen und relevanter zu gestalten."
 
-#: includes/Settings/Defaults.php:274
+#: includes/Settings/Defaults.php:282
 msgctxt "cookie category"
 msgid "External media"
 msgstr "Externe Medien"
 
-#: includes/Settings/Defaults.php:275
+#: includes/Settings/Defaults.php:283
 msgid "Content from video platforms, map services and social networks. Loading it transfers data to the respective provider."
 msgstr "Inhalte von Videoplattformen, Kartendiensten und sozialen Netzwerken. Beim Laden werden Daten an den jeweiligen Anbieter übertragen."
 
-#: includes/Settings/Defaults.php:289
+#: includes/Settings/Defaults.php:297
 msgid "We use cookies"
 msgstr "Wir verwenden Cookies"
 
-#: includes/Settings/Defaults.php:290
+#: includes/Settings/Defaults.php:298
 msgid "We use cookies and similar technologies that are necessary to run this website. Additional services, for example for statistics or external media, are only used with your consent. You can change your choice at any time."
 msgstr "Wir nutzen Cookies und ähnliche Technologien, die für den Betrieb der Website notwendig sind. Weitere Dienste, etwa für Statistiken oder externe Medien, setzen wir nur mit Ihrer Einwilligung ein. Ihre Auswahl können Sie jederzeit ändern."
 
-#: includes/Settings/Defaults.php:291
+#: includes/Settings/Defaults.php:299
 msgid "Accept all"
 msgstr "Alle akzeptieren"
 
-#: includes/Settings/Defaults.php:292 src/admin/tabs/ConsentLogTab.js:31
+#: includes/Settings/Defaults.php:300 src/admin/tabs/ConsentLogTab.js:31
 msgid "Necessary only"
 msgstr "Nur notwendige"
 
-#: includes/Settings/Defaults.php:293
+#: includes/Settings/Defaults.php:301
 msgctxt "banner button"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/Settings/Defaults.php:294
+#: includes/Settings/Defaults.php:302
 msgid "Cookie settings"
 msgstr "Cookie-Einstellungen"
 
-#: includes/Settings/Defaults.php:295
+#: includes/Settings/Defaults.php:303
 msgid "Choose which categories you want to allow. You can change your choice at any time."
 msgstr "Legen Sie fest, welche Kategorien Sie zulassen möchten. Ihre Auswahl können Sie jederzeit ändern."
 
-#: includes/Settings/Defaults.php:296
+#: includes/Settings/Defaults.php:304
 msgid "Save selection"
 msgstr "Auswahl speichern"
 
-#: includes/Settings/Defaults.php:297
+#: includes/Settings/Defaults.php:305
 #: src/admin/components/ServiceGallery.js:234
 msgid "Close"
 msgstr "Schließen"
 
-#: includes/Settings/Defaults.php:298
+#: includes/Settings/Defaults.php:306
 msgid "Privacy policy"
 msgstr "Datenschutz"
 
-#: includes/Settings/Defaults.php:299
+#: includes/Settings/Defaults.php:307
 msgid "Legal notice"
 msgstr "Impressum"
 
 #. translators: Singular and plural separated by "|", shown next to the number of services of a category.
-#: includes/Settings/Defaults.php:301
+#: includes/Settings/Defaults.php:309
 msgid "Service|Services"
 msgstr "Dienst|Dienste"
 
-#: includes/Settings/Defaults.php:302
+#: includes/Settings/Defaults.php:310
 msgctxt "table header"
 msgid "Service"
 msgstr "Dienst"
 
-#: includes/Settings/Defaults.php:303
+#: includes/Settings/Defaults.php:311
 msgctxt "table header"
 msgid "Purpose"
 msgstr "Zweck"
 
-#: includes/Settings/Defaults.php:304
+#: includes/Settings/Defaults.php:312
 msgctxt "table header"
 msgid "Cookies"
 msgstr "Cookies"
 
-#: includes/Settings/Defaults.php:305
+#: includes/Settings/Defaults.php:313
 msgid "Privacy policy of the provider"
 msgstr "Datenschutzerklärung des Anbieters"
 
-#: includes/Settings/Defaults.php:306 src/admin/tabs/ServicesTab.js:519
+#: includes/Settings/Defaults.php:314 src/admin/tabs/ServicesTab.js:519
 msgid "Third-country transfer"
 msgstr "Drittlandübermittlung"
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:308
+#: includes/Settings/Defaults.php:316
 msgid "This content is provided by {service}. Loading it transfers data to the provider, including your IP address."
 msgstr "Hier wird ein Inhalt von {service} eingebunden. Beim Laden werden Daten an den Anbieter übertragen, unter anderem Ihre IP-Adresse."
 
-#: includes/Settings/Defaults.php:309
+#: includes/Settings/Defaults.php:317
 msgid "Load content"
 msgstr "Inhalt laden"
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:311
+#: includes/Settings/Defaults.php:319
 msgid "Always allow {service}"
 msgstr "{service} immer erlauben"
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:313
+#: includes/Settings/Defaults.php:321
 msgid "This form is protected against spam by {service}. Sending it requires your consent, which transfers data to the provider."
 msgstr "Dieses Formular ist durch {service} vor Spam geschützt. Zum Absenden ist Ihre Einwilligung nötig, dabei werden Daten an den Anbieter übertragen."
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:315
+#: includes/Settings/Defaults.php:323
 msgid "Allow {service}"
 msgstr "{service} erlauben"
 
-#: includes/Settings/Defaults.php:316
+#: includes/Settings/Defaults.php:324
 msgid "Your consent"
 msgstr "Ihre Einwilligung"
 
 #. translators: Keep {consent_id}, it is replaced with the visitor's consent ID.
-#: includes/Settings/Defaults.php:318
+#: includes/Settings/Defaults.php:326
 msgid "Your consent ID is {consent_id}. Please quote this ID if you have questions about your consent."
 msgstr "Ihre Consent-ID lautet {consent_id}. Geben Sie diese ID an, wenn Sie Fragen zu Ihrer Einwilligung haben."
 
-#: includes/Settings/Defaults.php:319
+#: includes/Settings/Defaults.php:327
 msgid "Cookie consent"
 msgstr "Cookie-Einwilligung"
 
-#: includes/Settings/Defaults.php:320
+#: includes/Settings/Defaults.php:328
 msgid "Stores your choice in this banner (allowed categories and services, a random consent ID and the time of your choice), so you are not asked again on every page."
 msgstr "Speichert Ihre Auswahl in diesem Banner (erlaubte Kategorien und Dienste, eine zufällige Consent-ID und den Zeitpunkt Ihrer Wahl), damit Sie nicht auf jeder Seite erneut gefragt werden."
 
 #. translators: Two forms separated by "|": for 1 day, then for any other number. Keep {days}, it is replaced with the number of days.
-#: includes/Settings/Defaults.php:322
+#: includes/Settings/Defaults.php:330
 msgid "{days} day|{days} days"
 msgstr "{days} Tag|{days} Tage"
 
@@ -1420,6 +1420,35 @@ msgstr "Sprache"
 msgid "Languages of the site, taken from WPML, Polylang, TranslatePress or Weglot."
 msgstr "Sprachen der Website, übernommen aus WPML, Polylang, TranslatePress oder Weglot."
 
+#: src/admin/components/LegacyCookie.js:30
+msgid "Keep the cookie of the previous banner up to date"
+msgstr "Cookie des bisherigen Banners weiterführen"
+
+#: src/admin/components/LegacyCookie.js:34
+msgid "For Tag Manager containers and scripts that still read the visitor’s choice from the cookie of your previous banner: they keep working without changes. Only for banners built with CookieConsent v3 by Orest Bida. A category only counts as accepted there if the visitor accepted all its services. Choices made in the previous banner no longer count, visitors are asked again."
+msgstr "Für Tag-Manager-Container und Skripte, die die Auswahl weiterhin aus dem Cookie Ihres bisherigen Banners lesen: Sie funktionieren ohne Änderung weiter. Nur für Banner auf Basis von CookieConsent v3 von Orest Bida. Eine Kategorie gilt dort nur als akzeptiert, wenn alle ihre Dienste akzeptiert sind. Im bisherigen Banner getroffene Entscheidungen zählen nicht mehr, Besucher werden erneut gefragt."
+
+#: src/admin/components/LegacyCookie.js:45
+msgid "The previous cookie has the same name as the cookie of this banner. Choose another name for one of them, otherwise this option is turned off when you save."
+msgstr "Das bisherige Cookie heißt genauso wie das Cookie dieses Banners. Wählen Sie für eines der beiden einen anderen Namen, sonst wird diese Option beim Speichern ausgeschaltet."
+
+#: src/admin/components/LegacyCookie.js:54
+msgid "Name of the previous cookie"
+msgstr "Name des bisherigen Cookies"
+
+#: src/admin/components/LegacyCookie.js:66
+msgid "Revision of the previous banner"
+msgstr "Revision des bisherigen Banners"
+
+#: src/admin/components/LegacyCookie.js:70
+msgid "The value of \"revision\" in the previous cookie. It stays the same when you ask your visitors again."
+msgstr "Der Wert von „revision“ im bisherigen Cookie. Er bleibt gleich, auch wenn Sie Ihre Besucher erneut fragen."
+
+#. translators: %s: category name.
+#: src/admin/components/LegacyCookie.js:89
+msgid "Previous name of the category \"%s\""
+msgstr "Bisheriger Name der Kategorie „%s“"
+
 #: src/admin/components/PageSelect.js:121
 msgid "This page is not published or no longer exists, so it is not linked in the banner."
 msgstr "Diese Seite ist nicht veröffentlicht oder existiert nicht mehr. Sie wird deshalb im Banner nicht verlinkt."
@@ -1432,7 +1461,7 @@ msgstr "Die Vorschau ist nicht gebaut. Führen Sie npm run build aus."
 msgid "View"
 msgstr "Ansicht"
 
-#: src/admin/components/Preview.js:206 src/admin/tabs/GeneralTab.js:28
+#: src/admin/components/Preview.js:206 src/admin/tabs/GeneralTab.js:29
 #: src/admin/tabs/TextsTab.js:18
 msgid "Banner"
 msgstr "Banner"
@@ -2208,151 +2237,151 @@ msgstr "Anfragen an das Einwilligungsprotokoll pro Client in zehn Minuten; 0 sch
 msgid "Client address for the rate limit, e.g. behind a reverse proxy."
 msgstr "Client-Adresse für die Anfragebegrenzung, z. B. hinter einem Reverse Proxy."
 
-#: src/admin/tabs/GeneralTab.js:29
+#: src/admin/tabs/GeneralTab.js:30
 msgid "Whether visitors are asked, which pages the banner links to and how visitors reopen their settings."
 msgstr "Ob Besucher gefragt werden, auf welche Seiten das Banner verlinkt und wie Besucher ihre Einstellungen wieder öffnen."
 
-#: src/admin/tabs/GeneralTab.js:36
+#: src/admin/tabs/GeneralTab.js:37
 msgid "Show consent banner"
 msgstr "Consent-Banner anzeigen"
 
-#: src/admin/tabs/GeneralTab.js:40
+#: src/admin/tabs/GeneralTab.js:41
 msgid "When disabled, the banner and the consent API are not loaded."
 msgstr "Wenn deaktiviert, werden Banner und Consent-API nicht geladen."
 
-#: src/admin/tabs/GeneralTab.js:48
+#: src/admin/tabs/GeneralTab.js:49
 msgid "Privacy policy page"
 msgstr "Seite der Datenschutzerklärung"
 
-#: src/admin/tabs/GeneralTab.js:52
+#: src/admin/tabs/GeneralTab.js:53
 msgid "If empty, the privacy policy page from Settings → Privacy is used."
 msgstr "Wenn leer, wird die Seite der Datenschutzerklärung aus Einstellungen → Datenschutz verwendet."
 
-#: src/admin/tabs/GeneralTab.js:60
+#: src/admin/tabs/GeneralTab.js:61
 msgid "Legal notice page"
 msgstr "Impressumsseite"
 
-#: src/admin/tabs/GeneralTab.js:69
+#: src/admin/tabs/GeneralTab.js:70
 msgid "Floating button for the cookie settings"
 msgstr "Schwebender Button für die Cookie-Einstellungen"
 
-#: src/admin/tabs/GeneralTab.js:73
+#: src/admin/tabs/GeneralTab.js:74
 msgid "After their choice, visitors can reopen the settings from a small button at the bottom of every page. Alternatively, link to the settings in the footer or menu (#cookie-settings)."
 msgstr "Nach ihrer Wahl können Besucher die Einstellungen über einen kleinen Button unten auf jeder Seite wieder öffnen. Alternativ verlinken Sie die Einstellungen im Footer oder Menü (#cookie-settings)."
 
-#: src/admin/tabs/GeneralTab.js:84
+#: src/admin/tabs/GeneralTab.js:85
 msgid "Position of the button"
 msgstr "Position des Buttons"
 
-#: src/admin/tabs/GeneralTab.js:92 src/admin/tabs/LayoutTab.js:57
+#: src/admin/tabs/GeneralTab.js:93 src/admin/tabs/LayoutTab.js:57
 msgid "Bottom left"
 msgstr "Unten links"
 
-#: src/admin/tabs/GeneralTab.js:99 src/admin/tabs/LayoutTab.js:59
+#: src/admin/tabs/GeneralTab.js:100 src/admin/tabs/LayoutTab.js:59
 msgid "Bottom right"
 msgstr "Unten rechts"
 
-#: src/admin/tabs/GeneralTab.js:112
+#: src/admin/tabs/GeneralTab.js:113
 msgid "Stored choice"
 msgstr "Gespeicherte Auswahl"
 
-#: src/admin/tabs/GeneralTab.js:113
+#: src/admin/tabs/GeneralTab.js:114
 msgid "Where the visitor’s choice is stored and when the banner asks again."
 msgstr "Wo die Auswahl der Besucher gespeichert wird und wann das Banner erneut fragt."
 
-#: src/admin/tabs/GeneralTab.js:121
+#: src/admin/tabs/GeneralTab.js:122
 msgid "Cookie name"
 msgstr "Cookie-Name"
 
-#: src/admin/tabs/GeneralTab.js:122
+#: src/admin/tabs/GeneralTab.js:123
 msgid "Letters, digits, hyphen and underscore. Changing it asks every visitor again."
 msgstr "Buchstaben, Ziffern, Bindestrich und Unterstrich. Eine Änderung fragt alle Besucher erneut."
 
-#: src/admin/tabs/GeneralTab.js:135
+#: src/admin/tabs/GeneralTab.js:136
 msgid "Consent lifetime (days)"
 msgstr "Gültigkeit der Einwilligung (Tage)"
 
-#: src/admin/tabs/GeneralTab.js:139
+#: src/admin/tabs/GeneralTab.js:140
 msgid "Between 1 and 730. Empty or invalid values use the default of 182 days."
 msgstr "Zwischen 1 und 730. Bei leeren oder ungültigen Werten gilt der Standard von 182 Tagen."
 
-#: src/admin/tabs/GeneralTab.js:156
+#: src/admin/tabs/GeneralTab.js:158
 msgid "Before consent"
 msgstr "Vor der Einwilligung"
 
-#: src/admin/tabs/GeneralTab.js:157
+#: src/admin/tabs/GeneralTab.js:159
 msgid "What is held back until the visitor decides."
 msgstr "Was zurückgehalten wird, bis Besucher entscheiden."
 
-#: src/admin/tabs/GeneralTab.js:164
+#: src/admin/tabs/GeneralTab.js:166
 msgid "Block known scripts automatically"
 msgstr "Bekannte Skripte automatisch blockieren"
 
-#: src/admin/tabs/GeneralTab.js:168
+#: src/admin/tabs/GeneralTab.js:170
 msgid "Scripts of configured services are held back until visitors consent. Scripts you mark yourself with type=\"text/plain\" and data-category always work."
 msgstr "Skripte eingerichteter Dienste werden zurückgehalten, bis Besucher einwilligen. Skripte, die Sie selbst mit type=\"text/plain\" und data-category markieren, funktionieren immer."
 
-#: src/admin/tabs/GeneralTab.js:177
+#: src/admin/tabs/GeneralTab.js:179
 msgid "Respect Global Privacy Control"
 msgstr "Global Privacy Control beachten"
 
-#: src/admin/tabs/GeneralTab.js:181
+#: src/admin/tabs/GeneralTab.js:183
 msgid "For visitors whose browser sends the GPC signal, the banner is not shown automatically and optional categories stay disabled until they choose otherwise."
 msgstr "Besuchern, deren Browser das GPC-Signal sendet, wird das Banner nicht automatisch angezeigt, und optionale Kategorien bleiben deaktiviert, bis sie selbst etwas anderes wählen."
 
-#: src/admin/tabs/GeneralTab.js:192
+#: src/admin/tabs/GeneralTab.js:194
 msgid "Google tags"
 msgstr "Google-Tags"
 
-#: src/admin/tabs/GeneralTab.js:193
+#: src/admin/tabs/GeneralTab.js:195
 msgid "How Google Analytics, Google Tag Manager and Google Ads learn the visitor’s choice."
 msgstr "Wie Google Analytics, Google Tag Manager und Google Ads von der Auswahl der Besucher erfahren."
 
-#: src/admin/tabs/GeneralTab.js:202 src/admin/tabs/ServicesTab.js:436
+#: src/admin/tabs/GeneralTab.js:204 src/admin/tabs/ServicesTab.js:436
 msgid "Google Consent Mode"
 msgstr "Google Consent Mode"
 
-#: src/admin/tabs/GeneralTab.js:206
+#: src/admin/tabs/GeneralTab.js:208
 msgid "Passes the consent choice to Google tags (Google Analytics, Tag Manager, Google Ads). Below, choose which category grants which consent type."
 msgstr "Gibt die Einwilligung an Google-Tags weiter (Google Analytics, Tag Manager, Google Ads). Darunter legen Sie fest, welche Kategorie welchen Consent-Typ erteilt."
 
-#: src/admin/tabs/GeneralTab.js:217
+#: src/admin/tabs/GeneralTab.js:219
 msgid "Redact ad click IDs without consent"
 msgstr "Anzeigenklick-IDs ohne Einwilligung entfernen"
 
-#: src/admin/tabs/GeneralTab.js:221
+#: src/admin/tabs/GeneralTab.js:223
 msgid "Google option ads_data_redaction: while advertising storage is denied, ad click IDs are removed from requests to Google."
 msgstr "Google-Option ads_data_redaction: Solange die Speicherung für Werbung abgelehnt ist, werden Anzeigenklick-IDs aus Anfragen an Google entfernt."
 
-#: src/admin/tabs/GeneralTab.js:230
+#: src/admin/tabs/GeneralTab.js:232
 msgid "Pass ad click information through URLs"
 msgstr "Anzeigenklick-Informationen über URLs weitergeben"
 
-#: src/admin/tabs/GeneralTab.js:234
+#: src/admin/tabs/GeneralTab.js:236
 msgid "Google option url_passthrough: while storage is denied, ad click information is added to internal links, so conversions can be attributed without cookies."
 msgstr "Google-Option url_passthrough: Solange die Speicherung abgelehnt ist, werden Anzeigenklick-Informationen an interne Links angehängt, damit sich Conversions ohne Cookies zuordnen lassen."
 
-#: src/admin/tabs/GeneralTab.js:250
+#: src/admin/tabs/GeneralTab.js:252
 msgid "Google Consent Mode settings appear once you add Google Analytics, Google Tag Manager or Google Ads as a service."
 msgstr "Die Einstellungen für Google Consent Mode erscheinen, sobald Sie Google Analytics, Google Tag Manager oder Google Ads als Dienst hinzufügen."
 
-#: src/admin/tabs/GeneralTab.js:260
+#: src/admin/tabs/GeneralTab.js:262
 msgid "Data"
 msgstr "Daten"
 
-#: src/admin/tabs/GeneralTab.js:261
+#: src/admin/tabs/GeneralTab.js:263
 msgid "What happens to the settings and the consent log when you delete the plugin."
 msgstr "Was mit den Einstellungen und dem Einwilligungsprotokoll passiert, wenn Sie das Plugin löschen."
 
-#: src/admin/tabs/GeneralTab.js:268
+#: src/admin/tabs/GeneralTab.js:270
 msgid "Delete all data together with the plugin"
 msgstr "Alle Daten zusammen mit dem Plugin löschen"
 
-#: src/admin/tabs/GeneralTab.js:274
+#: src/admin/tabs/GeneralTab.js:276
 msgid "Deleting the plugin also deletes the settings and all stored consents for good. Export the consent log first if you still need the proof."
 msgstr "Wenn Sie das Plugin löschen, werden auch die Einstellungen und alle gespeicherten Einwilligungen endgültig gelöscht. Exportieren Sie das Einwilligungsprotokoll vorher, falls Sie den Nachweis noch brauchen."
 
-#: src/admin/tabs/GeneralTab.js:278
+#: src/admin/tabs/GeneralTab.js:280
 msgid "The settings and the stored consents stay in the database. Without the plugin, old consents are no longer deleted automatically."
 msgstr "Die Einstellungen und die gespeicherten Einwilligungen bleiben in der Datenbank. Ohne das Plugin werden alte Einwilligungen nicht mehr automatisch gelöscht."
 

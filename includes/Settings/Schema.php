@@ -187,6 +187,37 @@ final class Schema {
 					'minimum' => 1,
 					'maximum' => Settings::MAX_COOKIE_DAYS,
 				),
+				'legacy_cookie'       => array(
+					'type'                 => 'object',
+					'additionalProperties' => false,
+					'description'          => 'Also writes each choice to the cookie of a previous CookieConsent v3 banner, for tags and scripts that still read it. A category counts there only if all its services are accepted. Without a current choice that cookie is deleted.',
+					'properties'           => array(
+						'enabled'    => array(
+							'type'        => 'boolean',
+							'description' => 'Off by default. Stays off if name equals cookie_name.',
+						),
+						'name'       => array(
+							'type'    => 'string',
+							'pattern' => '^[A-Za-z0-9_-]+$',
+						),
+						'revision'   => array(
+							'type'        => 'integer',
+							'minimum'     => 0,
+							'description' => 'Revision of the previous banner, as the readers of the cookie expect it. Independent of this banner\'s revision.',
+						),
+						'categories' => array(
+							'type'                 => 'object',
+							'description'          => 'Category ID => name in the previous banner, e.g. {"marketing":"ads"}; the ID if missing. If several categories share a name, it counts as accepted once all of them are.',
+							'patternProperties'    => array(
+								'^[a-z0-9_-]+$' => array(
+									'type'    => 'string',
+									'pattern' => '^[A-Za-z0-9_-]*$',
+								),
+							),
+							'additionalProperties' => false,
+						),
+					),
+				),
 				'respect_gpc'         => array(
 					'type'        => 'boolean',
 					'description' => 'Treats the Global Privacy Control signal as rejection of optional categories.',

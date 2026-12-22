@@ -284,6 +284,14 @@ final class ConfigBuilderTest extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'cookieTable', $sections[2] );
 	}
 
+	public function test_the_cookie_of_the_previous_banner_is_listed_while_it_is_written(): void {
+		$settings                                        = Defaults::get();
+		$settings['general']['legacy_cookie']['enabled'] = true;
+		$sections                                        = ( new ConfigBuilder() )->build( $settings, 'en_US' )['language']['translations']['en_US']['preferencesModal']['sections'];
+
+		$this->assertSame( '<code>graphek_cc</code>: 182 days<br><code>cc_cookie</code>: 182 days', $sections[1]['cookieTable']['body'][0]['cookies'] );
+	}
+
 	public function test_the_consent_cookie_gets_a_section_without_a_necessary_category(): void {
 		$settings                                   = Defaults::get();
 		$settings['categories']                     = array_slice( $settings['categories'], 1 );

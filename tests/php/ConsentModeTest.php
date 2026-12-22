@@ -128,6 +128,7 @@ final class ConsentModeTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'url_passthrough', $html );
 		// Stored choice of returning visitors, read in the browser.
 		$this->assertStringContainsString( 'function graphekCcStoredConsent( config )', $html );
+		$this->assertStringContainsString( 'function graphekCcReadConsent( cookie, revision )', $html );
 		$this->assertStringNotContainsString( 'Not bundled', $html );
 		$this->assertStringContainsString( 'graphekCcStoredConsent({"cookie":"graphek_cc","revision":1,', $html );
 	}

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T13:40:48+00:00\n"
-"Project-Id-Version: Graphek Cookie Consent 0.1.5\n"
+"POT-Creation-Date: 2026-12-22T14:34:57+00:00\n"
+"Project-Id-Version: Graphek Cookie Consent 0.1.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/graphek-cookie-consent\n"
 "X-Domain: graphek-cookie-consent\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1176,161 +1176,161 @@ msgstr ""
 msgid "Protects forms against bots with a computing puzzle. Friendly Captcha states that it needs no consent banner, so it is not blocked."
 msgstr ""
 
-#: includes/Settings/Defaults.php:262
+#: includes/Settings/Defaults.php:270
 msgctxt "cookie category"
 msgid "Strictly necessary"
 msgstr ""
 
-#: includes/Settings/Defaults.php:263
-msgid "These cookies are required for the website to work, for example to store your cookie choice. They cannot be disabled."
-msgstr ""
-
-#: includes/Settings/Defaults.php:266
-msgctxt "cookie category"
-msgid "Analytics"
-msgstr ""
-
-#: includes/Settings/Defaults.php:267
-msgid "These services help us understand how visitors use the website. The data is evaluated in aggregated form."
-msgstr ""
-
-#: includes/Settings/Defaults.php:270
-msgctxt "cookie category"
-msgid "Marketing"
-msgstr ""
-
 #: includes/Settings/Defaults.php:271
-msgid "These services are used to measure advertising and make it more relevant."
+msgid "These cookies are required for the website to work, for example to store your cookie choice. They cannot be disabled."
 msgstr ""
 
 #: includes/Settings/Defaults.php:274
 msgctxt "cookie category"
-msgid "External media"
+msgid "Analytics"
 msgstr ""
 
 #: includes/Settings/Defaults.php:275
+msgid "These services help us understand how visitors use the website. The data is evaluated in aggregated form."
+msgstr ""
+
+#: includes/Settings/Defaults.php:278
+msgctxt "cookie category"
+msgid "Marketing"
+msgstr ""
+
+#: includes/Settings/Defaults.php:279
+msgid "These services are used to measure advertising and make it more relevant."
+msgstr ""
+
+#: includes/Settings/Defaults.php:282
+msgctxt "cookie category"
+msgid "External media"
+msgstr ""
+
+#: includes/Settings/Defaults.php:283
 msgid "Content from video platforms, map services and social networks. Loading it transfers data to the respective provider."
 msgstr ""
 
-#: includes/Settings/Defaults.php:289
+#: includes/Settings/Defaults.php:297
 msgid "We use cookies"
 msgstr ""
 
-#: includes/Settings/Defaults.php:290
+#: includes/Settings/Defaults.php:298
 msgid "We use cookies and similar technologies that are necessary to run this website. Additional services, for example for statistics or external media, are only used with your consent. You can change your choice at any time."
 msgstr ""
 
-#: includes/Settings/Defaults.php:291
+#: includes/Settings/Defaults.php:299
 msgid "Accept all"
 msgstr ""
 
-#: includes/Settings/Defaults.php:292
+#: includes/Settings/Defaults.php:300
 #: src/admin/tabs/ConsentLogTab.js:31
 msgid "Necessary only"
 msgstr ""
 
-#: includes/Settings/Defaults.php:293
+#: includes/Settings/Defaults.php:301
 msgctxt "banner button"
 msgid "Settings"
 msgstr ""
 
-#: includes/Settings/Defaults.php:294
+#: includes/Settings/Defaults.php:302
 msgid "Cookie settings"
 msgstr ""
 
-#: includes/Settings/Defaults.php:295
+#: includes/Settings/Defaults.php:303
 msgid "Choose which categories you want to allow. You can change your choice at any time."
 msgstr ""
 
-#: includes/Settings/Defaults.php:296
+#: includes/Settings/Defaults.php:304
 msgid "Save selection"
 msgstr ""
 
-#: includes/Settings/Defaults.php:297
+#: includes/Settings/Defaults.php:305
 #: src/admin/components/ServiceGallery.js:234
 msgid "Close"
 msgstr ""
 
-#: includes/Settings/Defaults.php:298
+#: includes/Settings/Defaults.php:306
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/Settings/Defaults.php:299
+#: includes/Settings/Defaults.php:307
 msgid "Legal notice"
 msgstr ""
 
 #. translators: Singular and plural separated by "|", shown next to the number of services of a category.
-#: includes/Settings/Defaults.php:301
+#: includes/Settings/Defaults.php:309
 msgid "Service|Services"
 msgstr ""
 
-#: includes/Settings/Defaults.php:302
+#: includes/Settings/Defaults.php:310
 msgctxt "table header"
 msgid "Service"
 msgstr ""
 
-#: includes/Settings/Defaults.php:303
+#: includes/Settings/Defaults.php:311
 msgctxt "table header"
 msgid "Purpose"
 msgstr ""
 
-#: includes/Settings/Defaults.php:304
+#: includes/Settings/Defaults.php:312
 msgctxt "table header"
 msgid "Cookies"
 msgstr ""
 
-#: includes/Settings/Defaults.php:305
+#: includes/Settings/Defaults.php:313
 msgid "Privacy policy of the provider"
 msgstr ""
 
-#: includes/Settings/Defaults.php:306
+#: includes/Settings/Defaults.php:314
 #: src/admin/tabs/ServicesTab.js:519
 msgid "Third-country transfer"
 msgstr ""
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:308
+#: includes/Settings/Defaults.php:316
 msgid "This content is provided by {service}. Loading it transfers data to the provider, including your IP address."
 msgstr ""
 
-#: includes/Settings/Defaults.php:309
+#: includes/Settings/Defaults.php:317
 msgid "Load content"
 msgstr ""
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:311
+#: includes/Settings/Defaults.php:319
 msgid "Always allow {service}"
 msgstr ""
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:313
+#: includes/Settings/Defaults.php:321
 msgid "This form is protected against spam by {service}. Sending it requires your consent, which transfers data to the provider."
 msgstr ""
 
 #. translators: Keep {service}, it is replaced with the name of the service.
-#: includes/Settings/Defaults.php:315
+#: includes/Settings/Defaults.php:323
 msgid "Allow {service}"
 msgstr ""
 
-#: includes/Settings/Defaults.php:316
+#: includes/Settings/Defaults.php:324
 msgid "Your consent"
 msgstr ""
 
 #. translators: Keep {consent_id}, it is replaced with the visitor's consent ID.
-#: includes/Settings/Defaults.php:318
+#: includes/Settings/Defaults.php:326
 msgid "Your consent ID is {consent_id}. Please quote this ID if you have questions about your consent."
 msgstr ""
 
-#: includes/Settings/Defaults.php:319
+#: includes/Settings/Defaults.php:327
 msgid "Cookie consent"
 msgstr ""
 
-#: includes/Settings/Defaults.php:320
+#: includes/Settings/Defaults.php:328
 msgid "Stores your choice in this banner (allowed categories and services, a random consent ID and the time of your choice), so you are not asked again on every page."
 msgstr ""
 
 #. translators: Two forms separated by "|": for 1 day, then for any other number. Keep {days}, it is replaced with the number of days.
-#: includes/Settings/Defaults.php:322
+#: includes/Settings/Defaults.php:330
 msgid "{days} day|{days} days"
 msgstr ""
 
@@ -1477,6 +1477,36 @@ msgstr ""
 msgid "Languages of the site, taken from WPML, Polylang, TranslatePress or Weglot."
 msgstr ""
 
+#: src/admin/components/LegacyCookie.js:30
+msgid "Keep the cookie of the previous banner up to date"
+msgstr ""
+
+#: src/admin/components/LegacyCookie.js:34
+msgid "For Tag Manager containers and scripts that still read the visitor’s choice from the cookie of your previous banner: they keep working without changes. Only for banners built with CookieConsent v3 by Orest Bida. A category only counts as accepted there if the visitor accepted all its services. Choices made in the previous banner no longer count, visitors are asked again."
+msgstr ""
+
+#: src/admin/components/LegacyCookie.js:45
+msgid "The previous cookie has the same name as the cookie of this banner. Choose another name for one of them, otherwise this option is turned off when you save."
+msgstr ""
+
+#: src/admin/components/LegacyCookie.js:54
+msgid "Name of the previous cookie"
+msgstr ""
+
+#: src/admin/components/LegacyCookie.js:66
+msgid "Revision of the previous banner"
+msgstr ""
+
+#: src/admin/components/LegacyCookie.js:70
+msgid "The value of \"revision\" in the previous cookie. It stays the same when you ask your visitors again."
+msgstr ""
+
+#. translators: %s: category name.
+#: src/admin/components/LegacyCookie.js:89
+#, js-format
+msgid "Previous name of the category \"%s\""
+msgstr ""
+
 #: src/admin/components/PageSelect.js:121
 msgid "This page is not published or no longer exists, so it is not linked in the banner."
 msgstr ""
@@ -1490,7 +1520,7 @@ msgid "View"
 msgstr ""
 
 #: src/admin/components/Preview.js:206
-#: src/admin/tabs/GeneralTab.js:28
+#: src/admin/tabs/GeneralTab.js:29
 #: src/admin/tabs/TextsTab.js:18
 msgid "Banner"
 msgstr ""
@@ -2295,154 +2325,154 @@ msgstr ""
 msgid "Client address for the rate limit, e.g. behind a reverse proxy."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:29
+#: src/admin/tabs/GeneralTab.js:30
 msgid "Whether visitors are asked, which pages the banner links to and how visitors reopen their settings."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:36
+#: src/admin/tabs/GeneralTab.js:37
 msgid "Show consent banner"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:40
+#: src/admin/tabs/GeneralTab.js:41
 msgid "When disabled, the banner and the consent API are not loaded."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:48
+#: src/admin/tabs/GeneralTab.js:49
 msgid "Privacy policy page"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:52
+#: src/admin/tabs/GeneralTab.js:53
 msgid "If empty, the privacy policy page from Settings → Privacy is used."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:60
+#: src/admin/tabs/GeneralTab.js:61
 msgid "Legal notice page"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:69
+#: src/admin/tabs/GeneralTab.js:70
 msgid "Floating button for the cookie settings"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:73
+#: src/admin/tabs/GeneralTab.js:74
 msgid "After their choice, visitors can reopen the settings from a small button at the bottom of every page. Alternatively, link to the settings in the footer or menu (#cookie-settings)."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:84
+#: src/admin/tabs/GeneralTab.js:85
 msgid "Position of the button"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:92
+#: src/admin/tabs/GeneralTab.js:93
 #: src/admin/tabs/LayoutTab.js:57
 msgid "Bottom left"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:99
+#: src/admin/tabs/GeneralTab.js:100
 #: src/admin/tabs/LayoutTab.js:59
 msgid "Bottom right"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:112
+#: src/admin/tabs/GeneralTab.js:113
 msgid "Stored choice"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:113
+#: src/admin/tabs/GeneralTab.js:114
 msgid "Where the visitor’s choice is stored and when the banner asks again."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:121
+#: src/admin/tabs/GeneralTab.js:122
 msgid "Cookie name"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:122
+#: src/admin/tabs/GeneralTab.js:123
 msgid "Letters, digits, hyphen and underscore. Changing it asks every visitor again."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:135
+#: src/admin/tabs/GeneralTab.js:136
 msgid "Consent lifetime (days)"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:139
+#: src/admin/tabs/GeneralTab.js:140
 msgid "Between 1 and 730. Empty or invalid values use the default of 182 days."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:156
+#: src/admin/tabs/GeneralTab.js:158
 msgid "Before consent"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:157
+#: src/admin/tabs/GeneralTab.js:159
 msgid "What is held back until the visitor decides."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:164
+#: src/admin/tabs/GeneralTab.js:166
 msgid "Block known scripts automatically"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:168
+#: src/admin/tabs/GeneralTab.js:170
 msgid "Scripts of configured services are held back until visitors consent. Scripts you mark yourself with type=\"text/plain\" and data-category always work."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:177
+#: src/admin/tabs/GeneralTab.js:179
 msgid "Respect Global Privacy Control"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:181
+#: src/admin/tabs/GeneralTab.js:183
 msgid "For visitors whose browser sends the GPC signal, the banner is not shown automatically and optional categories stay disabled until they choose otherwise."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:192
+#: src/admin/tabs/GeneralTab.js:194
 msgid "Google tags"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:193
+#: src/admin/tabs/GeneralTab.js:195
 msgid "How Google Analytics, Google Tag Manager and Google Ads learn the visitor’s choice."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:202
+#: src/admin/tabs/GeneralTab.js:204
 #: src/admin/tabs/ServicesTab.js:436
 msgid "Google Consent Mode"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:206
+#: src/admin/tabs/GeneralTab.js:208
 msgid "Passes the consent choice to Google tags (Google Analytics, Tag Manager, Google Ads). Below, choose which category grants which consent type."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:217
+#: src/admin/tabs/GeneralTab.js:219
 msgid "Redact ad click IDs without consent"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:221
+#: src/admin/tabs/GeneralTab.js:223
 msgid "Google option ads_data_redaction: while advertising storage is denied, ad click IDs are removed from requests to Google."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:230
+#: src/admin/tabs/GeneralTab.js:232
 msgid "Pass ad click information through URLs"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:234
+#: src/admin/tabs/GeneralTab.js:236
 msgid "Google option url_passthrough: while storage is denied, ad click information is added to internal links, so conversions can be attributed without cookies."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:250
+#: src/admin/tabs/GeneralTab.js:252
 msgid "Google Consent Mode settings appear once you add Google Analytics, Google Tag Manager or Google Ads as a service."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:260
+#: src/admin/tabs/GeneralTab.js:262
 msgid "Data"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:261
+#: src/admin/tabs/GeneralTab.js:263
 msgid "What happens to the settings and the consent log when you delete the plugin."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:268
+#: src/admin/tabs/GeneralTab.js:270
 msgid "Delete all data together with the plugin"
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:274
+#: src/admin/tabs/GeneralTab.js:276
 msgid "Deleting the plugin also deletes the settings and all stored consents for good. Export the consent log first if you still need the proof."
 msgstr ""
 
-#: src/admin/tabs/GeneralTab.js:278
+#: src/admin/tabs/GeneralTab.js:280
 msgid "The settings and the stored consents stay in the database. Without the plugin, old consents are no longer deleted automatically."
 msgstr ""
 

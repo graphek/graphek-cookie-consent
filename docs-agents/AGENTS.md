@@ -131,6 +131,31 @@ and returns no warnings. Prefer the abilities or WP-CLI.
   With WP-CLI use `wp plugin uninstall graphek-cookie-consent --deactivate`:
   `wp plugin delete` skips the uninstall routine and always keeps the data.
 - **Consent revision**: raising it invalidates every stored choice.
+- **Cookie of the previous banner**: if tags or scripts you cannot change (e.g. a Tag Manager
+  container of an agency) read the cookie of a previous CookieConsent v3 banner, turn on
+  `general.legacy_cookie`. Each choice is then also written to that cookie, before
+  listeners of `cc:onFirstConsent`, `cc:onConsent` and `cc:onChange` registered in or after
+  `wp_head` and before external scripts released by the choice run; inline scripts released by
+  it (`type="text/plain"`) may still read the previous state.
+  - `name` is the cookie name (library default `cc_cookie`), `revision` the value the readers
+    expect (library default 0), `categories` maps category IDs to the previous names where they
+    differ (an empty name removes an entry). Look all three up in the old configuration or in
+    the cookie itself.
+  - Those readers only know categories, so a category counts there only if all its services are
+    accepted. Tags a container can only switch together should therefore be one service here.
+    Several categories with the same previous name count once all of them are accepted.
+  - After adding or enabling a service, raise the consent revision. Returning visitors have not
+    accepted the new service, so its category no longer counts there, and the banner only asks
+    them again for a new revision.
+  - Without a current choice the cookie is deleted on this host and its parent domains (path
+    `/`), so choices made in the previous banner do not count.
+  - The option stays off if `name` equals `general.cookie_name`. After turning it off, a cookie
+    already written stays in the browser until it expires and is no longer updated: only turn
+    it off once nothing reads the cookie any more.
+
+  ```sh
+  wp graphek-cc update '{"general":{"legacy_cookie":{"enabled":true,"revision":1,"categories":{"marketing":"ads"}}}}'
+  ```
 - **Google Consent Mode**: `general.consent_mode` is `off`, `basic` (Google tags load after
   consent) or `advanced` (they load before consent, cookieless). Each category grants consent
   types (`consent_signals`, e.g. `analytics_storage`); give each type to one category (the

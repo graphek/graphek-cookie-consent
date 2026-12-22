@@ -301,11 +301,16 @@ final class ConfigBuilder {
 		$forms = explode( '|', $texts['own_cookie_duration'] );
 		$form  = 1 === $days ? $forms[0] : ( $forms[1] ?? $forms[0] );
 		$site  = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$names = array( $settings['general']['cookie_name'] );
+
+		if ( $settings['general']['legacy_cookie']['enabled'] ) {
+			$names[] = $settings['general']['legacy_cookie']['name'];
+		}
 
 		$row = array(
 			'service' => '<strong>' . esc_html( $texts['own_cookie_service'] ) . '</strong>' . ( '' !== $site ? '<br>' . esc_html( $site ) : '' ),
 			'purpose' => esc_html( $texts['own_cookie_purpose'] ),
-			'cookies' => '<code>' . esc_html( $settings['general']['cookie_name'] ) . '</code>: ' . esc_html( str_replace( '{days}', (string) $days, $form ) ),
+			'cookies' => implode( '<br>', array_map( static fn( string $name ): string => '<code>' . esc_html( $name ) . '</code>: ' . esc_html( str_replace( '{days}', (string) $days, $form ) ), $names ) ),
 		);
 
 		$necessary = array_values(

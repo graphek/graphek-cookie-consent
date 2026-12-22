@@ -9,6 +9,7 @@ namespace Graphek\CookieConsent\Tests;
 
 use Graphek\CookieConsent\Frontend\ConfigBuilder;
 use Graphek\CookieConsent\Frontend\Frontend;
+use Graphek\CookieConsent\Frontend\LegacyCookie;
 use Graphek\CookieConsent\Frontend\Optimizers;
 use Graphek\CookieConsent\Settings\Settings;
 use WP_UnitTestCase;
@@ -87,6 +88,82 @@ final class FrontendTest extends WP_UnitTestCase {
 		$this->assertFalse( wp_script_is( Frontend::HANDLE, 'enqueued' ) );
 		$this->assertTrue( wp_style_is( Frontend::HANDLE, 'enqueued' ), 'styles of the shortcodes' );
 		$this->assertStringContainsString( '<button', $button );
+	}
+
+	public function test_the_legacy_cookie_script_is_printed_only_when_turned_on(): void {
+		$print  = static function ( array $general ): string {
+			update_option( Settings::OPTION, array( 'general' => $general ) );
+			ob_start();
+			( new LegacyCookie( new Settings() ) )->print();
+			return (string) ob_get_clean();
+		};
+		$legacy = array(
+			'enabled'    => true,
+			'revision'   => 1,
+			'categories' => array( 'marketing' => 'ads' ),
+		);
+
+		$this->assertSame( '', $print( array() ) );
+		$this->assertSame(
+			'',
+			$print(
+				array(
+					'enabled'       => false,
+					'legacy_cookie' => $legacy,
+				)
+			)
+		);
+
+		$html = $print( array( 'legacy_cookie' => $legacy ) );
+
+		$this->assertStringContainsString( 'id="graphek-cookie-consent-legacy-cookie"', $html );
+		$this->assertStringContainsString( 'data-cfasync="false"', $html );
+		$this->assertStringContainsString( 'function graphekCcReadConsent( cookie, revision )', $html );
+		$this->assertStringNotContainsString( 'Not bundled', $html );
+		$this->assertStringContainsString(
+			'graphekCcLegacyCookie({"name":"cc_cookie","revision":1,"categories":{"necessary":["necessary"],"analytics":["analytics"],"ads":["marketing"],"external":["external"]},"services":{},"cookie":"graphek_cc","cookieRevision":1});',
+			$html
+		);
+	}
+
+	public function test_the_legacy_cookie_knows_the_optional_services(): void {
+		$service  = static fn( string $id, string $category, bool $enabled = true ): array => array(
+			'id'       => $id,
+			'category' => $category,
+			'name'     => $id,
+			'enabled'  => $enabled,
+		);
+		$settings = ( new Settings() )->sanitize(
+			array(
+				'general'  => array( 'legacy_cookie' => array( 'enabled' => true ) ),
+				'services' => array(
+					$service( 'login', 'necessary' ),
+					$service( 'ads', 'marketing' ),
+					$service( 'pixel', 'marketing' ),
+					$service( 'old', 'marketing', false ),
+				),
+			)
+		);
+
+		$this->assertEquals( (object) array( 'marketing' => array( 'ads', 'pixel' ) ), LegacyCookie::data( $settings )['services'] );
+	}
+
+	public function test_categories_sharing_a_previous_name_are_grouped(): void {
+		$settings = ( new Settings() )->sanitize(
+			array(
+				'general' => array(
+					'legacy_cookie' => array(
+						'enabled'    => true,
+						'categories' => array(
+							'marketing' => 'ads',
+							'external'  => 'ads',
+						),
+					),
+				),
+			)
+		);
+
+		$this->assertSame( array( 'marketing', 'external' ), LegacyCookie::data( $settings )['categories']['ads'] );
 	}
 
 	public function test_performance_plugins_leave_the_banner_alone(): void {

@@ -177,6 +177,14 @@ final class Defaults {
 				'imprint_page_id'     => 0,
 				'cookie_name'         => 'graphek_cc',
 				'cookie_expires_days' => 182,
+				// Cookie of a previous CookieConsent v3 banner, with that library's defaults.
+				'legacy_cookie'       => array(
+					'enabled'    => false,
+					'name'       => 'cc_cookie',
+					'revision'   => 0,
+					// Category ID => name in the previous banner, only where it differs.
+					'categories' => array(),
+				),
 				'respect_gpc'         => false,
 				'auto_block'          => true,
 				'consent_mode'        => 'basic',

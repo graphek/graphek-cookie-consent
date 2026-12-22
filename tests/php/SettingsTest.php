@@ -90,6 +90,54 @@ final class SettingsTest extends WP_UnitTestCase {
 		$this->assertSame( 'left', $general['floating_position'] );
 	}
 
+	public function test_the_legacy_cookie_is_sanitized(): void {
+		$this->assertFalse( Defaults::get()['general']['legacy_cookie']['enabled'] );
+
+		$legacy = $this->settings->sanitize(
+			array(
+				'general' => array(
+					'legacy_cookie' => array(
+						'enabled'    => true,
+						'name'       => 'old cookie;',
+						'revision'   => '3',
+						'categories' => array(
+							'marketing' => 'ads"',
+							// Same as the ID, empty, not a string, unknown: not stored.
+							'analytics' => 'analytics',
+							'necessary' => '',
+							'external'  => array( 'media' ),
+							'unknown'   => 'x',
+						),
+					),
+				),
+			)
+		)['general']['legacy_cookie'];
+
+		$this->assertSame(
+			array(
+				'enabled'    => true,
+				'name'       => 'oldcookie',
+				'revision'   => 3,
+				'categories' => array( 'marketing' => 'ads' ),
+			),
+			$legacy
+		);
+	}
+
+	public function test_the_legacy_cookie_cannot_be_the_cookie_of_this_banner(): void {
+		$general = $this->settings->sanitize(
+			array(
+				'general' => array(
+					'cookie_name'   => 'cc_cookie',
+					'legacy_cookie' => array( 'enabled' => true ),
+				),
+			)
+		)['general'];
+
+		$this->assertSame( 'cc_cookie', $general['legacy_cookie']['name'] );
+		$this->assertFalse( $general['legacy_cookie']['enabled'] );
+	}
+
 	public function test_empty_cookie_name_falls_back_to_default(): void {
 		$general = $this->settings->sanitize( array( 'general' => array( 'cookie_name' => '!!!' ) ) )['general'];
 

@@ -164,3 +164,55 @@ export function iframes( page ) {
 		} ) )
 	);
 }
+
+/**
+ * Inline functions of the given files in src/frontend, as InlineScript::source() prints them.
+ *
+ * @param {...string} names File names without extension.
+ * @return {string} JavaScript.
+ */
+export function inlineSource( ...names ) {
+	return names
+		.map( ( name ) => {
+			const code = readFileSync(
+				root + 'src/frontend/' + name + '.js',
+				'utf8'
+			);
+
+			return code.slice( code.indexOf( 'function graphekCc' ) );
+		} )
+		.join( '\n' );
+}
+
+/**
+ * Consent cookie as CookieConsent writes it.
+ *
+ * @param {Object} overrides Fields to replace.
+ */
+export function consentCookie( overrides = {} ) {
+	const now = new Date();
+
+	return {
+		name: 'graphek_cc',
+		value: encodeURIComponent(
+			JSON.stringify( {
+				categories: [ 'necessary', 'analytics' ],
+				revision: 1,
+				data: null,
+				consentTimestamp: now.toISOString(),
+				consentId: '0f2c5f8e-1111-4c2b-9d4a-1234567890ab',
+				services: {
+					necessary: [],
+					external: [],
+					analytics: [],
+					marketing: [],
+				},
+				languageCode: 'en_US',
+				lastConsentTimestamp: now.toISOString(),
+				expirationTime: now.getTime() + 86400000,
+				...overrides,
+			} )
+		),
+		url: ORIGIN,
+	};
+}

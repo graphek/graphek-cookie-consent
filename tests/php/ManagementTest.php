@@ -60,6 +60,14 @@ final class ManagementTest extends WP_UnitTestCase {
 		$this->assertSame( 'G-ABC123DEF4', $result['service']['params']['measurement_id'] );
 	}
 
+	public function test_previous_category_names_are_removed_with_an_empty_name(): void {
+		$this->manager->update( array( 'general' => array( 'legacy_cookie' => array( 'categories' => array( 'marketing' => 'ads' ) ) ) ) );
+		$this->assertSame( array( 'marketing' => 'ads' ), $this->settings->stored()['general']['legacy_cookie']['categories'] );
+
+		$this->manager->update( array( 'general' => array( 'legacy_cookie' => array( 'categories' => array( 'marketing' => '' ) ) ) ) );
+		$this->assertSame( array(), $this->settings->stored()['general']['legacy_cookie']['categories'] );
+	}
+
 	public function test_input_is_checked_and_sanitized_by_the_schema(): void {
 		$this->manager->add_service( 'youtube' );
 

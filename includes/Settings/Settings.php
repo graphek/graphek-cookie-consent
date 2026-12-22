@@ -213,11 +213,13 @@ final class Settings {
 	public function sanitize( array $input ): array {
 		$defaults = Defaults::get();
 
+		$categories = $this->sanitize_categories( $input['categories'] ?? null, $defaults['categories'] );
+
 		return array(
 			'revision'   => max( 1, absint( $input['revision'] ?? $defaults['revision'] ) ),
-			'general'    => $this->sanitize_general( $this->section( $input, 'general' ), $defaults['general'] ),
+			'general'    => $this->sanitize_general( $this->section( $input, 'general' ), $defaults['general'], array_column( $categories, 'id' ) ),
 			'layout'     => $this->sanitize_layout( $this->section( $input, 'layout' ), $defaults['layout'] ),
-			'categories' => $this->sanitize_categories( $input['categories'] ?? null, $defaults['categories'] ),
+			'categories' => $categories,
 			'services'   => $this->sanitize_services( $input['services'] ?? null ),
 			'texts'      => $this->sanitize_texts( $this->section( $input, 'texts' ) ),
 		);
@@ -237,12 +239,13 @@ final class Settings {
 	/**
 	 * Sanitizes the general section.
 	 *
-	 * @param array<string, mixed> $input    Input.
-	 * @param array<string, mixed> $defaults Defaults.
+	 * @param array<string, mixed> $input      Input.
+	 * @param array<string, mixed> $defaults   Defaults.
+	 * @param array<int, string>   $categories Category IDs.
 	 * @return array<string, mixed>
 	 */
-	private function sanitize_general( array $input, array $defaults ): array {
-		$cookie_name = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) ( $input['cookie_name'] ?? '' ) );
+	private function sanitize_general( array $input, array $defaults, array $categories ): array {
+		$cookie_name = self::cookie_name( $input['cookie_name'] ?? '', $defaults['cookie_name'] );
 		$days        = (int) ( $input['cookie_expires_days'] ?? $defaults['cookie_expires_days'] );
 		$log_days    = (int) ( $input['consent_log_days'] ?? $defaults['consent_log_days'] );
 
@@ -250,8 +253,9 @@ final class Settings {
 			'enabled'             => $this->bool( $input, 'enabled', $defaults ),
 			'privacy_page_id'     => absint( $input['privacy_page_id'] ?? 0 ),
 			'imprint_page_id'     => absint( $input['imprint_page_id'] ?? 0 ),
-			'cookie_name'         => '' !== $cookie_name ? $cookie_name : $defaults['cookie_name'],
+			'cookie_name'         => $cookie_name,
 			'cookie_expires_days' => $days > 0 ? min( self::MAX_COOKIE_DAYS, $days ) : $defaults['cookie_expires_days'],
+			'legacy_cookie'       => $this->legacy_cookie( $this->section( $input, 'legacy_cookie' ), $defaults['legacy_cookie'], $cookie_name, $categories ),
 			'respect_gpc'         => $this->bool( $input, 'respect_gpc', $defaults ),
 			'auto_block'          => $this->bool( $input, 'auto_block', $defaults ),
 			'consent_mode'        => $this->choice( $input, 'consent_mode', Defaults::CONSENT_MODES, $defaults ),
@@ -263,6 +267,48 @@ final class Settings {
 			'floating_position'   => $this->choice( $input, 'floating_position', Defaults::FLOATING_POSITIONS, $defaults ),
 			'delete_data'         => $this->bool( $input, 'delete_data', $defaults ),
 		);
+	}
+
+	/**
+	 * Sanitizes the cookie of the previous banner. It cannot be the cookie of this banner:
+	 * the option stays off then.
+	 *
+	 * @param array<string, mixed> $input       Input.
+	 * @param array<string, mixed> $defaults    Defaults.
+	 * @param string               $cookie_name Sanitized cookie name of this banner.
+	 * @param array<int, string>   $categories  Category IDs.
+	 * @return array{enabled: bool, name: string, revision: int, categories: array<string, string>}
+	 */
+	private function legacy_cookie( array $input, array $defaults, string $cookie_name, array $categories ): array {
+		$name  = self::cookie_name( $input['name'] ?? '', $defaults['name'] );
+		$names = array();
+
+		foreach ( $categories as $id ) {
+			$previous = self::cookie_name( $this->section( $input, 'categories' )[ $id ] ?? '', $id );
+
+			if ( $previous !== $id ) {
+				$names[ $id ] = $previous;
+			}
+		}
+
+		return array(
+			'enabled'    => $this->bool( $input, 'enabled', $defaults ) && $name !== $cookie_name,
+			'name'       => $name,
+			'revision'   => absint( $input['revision'] ?? $defaults['revision'] ),
+			'categories' => $names,
+		);
+	}
+
+	/**
+	 * Name of letters, digits, hyphen and underscore.
+	 *
+	 * @param mixed  $name     Input.
+	 * @param string $fallback Used when nothing is left.
+	 */
+	private static function cookie_name( $name, string $fallback ): string {
+		$name = is_scalar( $name ) ? (string) preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $name ) : '';
+
+		return '' !== $name ? $name : $fallback;
 	}
 
 	/**

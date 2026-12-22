@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, gdpr, dsgvo, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.5
+Stable tag: 0.1.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,10 @@ Use the tab Privacy check under Settings > Cookie Consent. It loads the home pag
 
 Yes. By default (basic mode) Google tags stay blocked until consent, and the plugin sets the consent state for Google (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`) before any tag runs and updates it after the visitor's choice. Which category grants which consent type is set in one table under General. In advanced mode, the Google Analytics, Tag Manager and Google Ads tags that the plugin adds from your IDs load before consent and send cookieless pings to Google; Google tags added by other code stay blocked; please check with your data protection officer whether this is permitted for your site.
 
+= My Tag Manager container reads the cookie of my previous banner. Do I have to change it? =
+
+Not if the previous banner was built with [CookieConsent](https://github.com/orestbida/cookieconsent) v3. Under Settings → Cookie Consent → General → Stored choice, turn on "Keep the cookie of the previous banner up to date" and enter its name (often `cc_cookie`), its revision and the names its categories had. The plugin then writes each choice to that cookie as well, and the events `cc:onConsent` and `cc:onChange` stay the same. A category counts as accepted there only if the visitor accepted all its services. Choices made in the previous banner do not count, visitors are asked again. Keep the option on as long as something reads the cookie: once it is off, the cookie is no longer updated. The cookie is listed next to the plugin's own in the cookie settings and in the table for the privacy policy.
+
 = How can I prove that a visitor gave consent? =
 
 The consent log (Settings → Cookie Consent → Consent log, on by default) stores each choice in a table on your site: a random consent ID, the time, the accepted categories and services, the banner version and language. It stores no IP address and no browser details, and sends nothing to third parties. Visitors see their consent ID in the cookie settings; search for it in the log or export the log as CSV. Entries are deleted after the retention period (default three years). A suggested text for your privacy policy is available under Settings → Privacy → Policy Guide.
@@ -192,6 +196,9 @@ The files in `build/` are generated from the readable source code in `src/`, whi
 8. The cookie table for the privacy policy, added with a shortcode.
 
 == Changelog ==
+
+= 0.1.6 =
+* New option for sites that replace a banner built with CookieConsent v3: the plugin keeps the cookie of the previous banner up to date, with its category names, so Tag Manager containers and scripts that read it keep working without changes.
 
 = 0.1.5 =
 * Stylesheets, preloads and connection hints from the servers of a service now wait for consent as well, for example web fonts. The site's own stylesheets always load.

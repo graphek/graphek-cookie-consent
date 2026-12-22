@@ -12,6 +12,7 @@ import {
 	ConsentModeSelect,
 	ConsentTypesTable,
 } from '../components/ConsentMode';
+import LegacyCookie from '../components/LegacyCookie';
 import PageSelect from '../components/PageSelect';
 import SectionCard from '../components/SectionCard';
 import { usesGoogleTags } from '../utils';
@@ -149,6 +150,7 @@ export default function GeneralTab( { settings, update } ) {
 						)
 					}
 				/>
+				<LegacyCookie settings={ settings } update={ update } />
 			</SectionCard>
 
 			<SectionCard
