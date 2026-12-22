@@ -760,7 +760,7 @@ function ServiceCard( {
 							help={
 								canEditCode
 									? __(
-											'Without <script> tags. Runs in the footer once the visitor accepts this service. Withdrawing consent cannot undo it; use the JavaScript API for that.',
+											'Without <script> tags. Runs in the footer once the visitor accepts this service. After a withdrawal the page is loaded again without it.',
 											'graphek-cookie-consent'
 										)
 									: __(

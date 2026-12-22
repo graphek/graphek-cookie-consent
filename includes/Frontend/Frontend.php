@@ -74,6 +74,8 @@ final class Frontend {
 				? array( 'url' => rest_url( SettingsController::NAMESPACE . '/consent' ) )
 				: null,
 			'floating'    => $this->builder->floating_button( $settings, $language ),
+			// src/frontend/withdrawal.js loads the page again, but must not send a form twice.
+			'withdrawal'  => array( 'post' => 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ),
 		);
 
 		wp_add_inline_script(

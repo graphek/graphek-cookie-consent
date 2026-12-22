@@ -15,6 +15,7 @@ import { exposeApi } from './api';
 import { manageForms } from './forms';
 import { manageStyles } from './styles';
 import { manageFloatingButton } from './floating-button';
+import { manageWithdrawal } from './withdrawal';
 
 /**
  * Elements that open the settings dialog.
@@ -93,14 +94,20 @@ if ( data && data.config ) {
 	// queued code are served in start(), after run() has read the stored choice.
 	const publicApi = exposeApi( CookieConsent, data.config, data.consentMode );
 	manageConsentLog( CookieConsent, data.consentLog );
+	const withdrawal = manageWithdrawal(
+		CookieConsent,
+		prepareCookiePatterns( data.config ),
+		data.withdrawal
+	);
 
 	// finally(): placeholders are needed even if run() fails; its error stays visible.
-	CookieConsent.run( prepareCookiePatterns( data.config ) ).finally( () => {
+	CookieConsent.run( data.config ).finally( () => {
 		embeds.start();
 		elementor.start();
 		forms.start();
 		styles.start();
 		publicApi.start();
+		withdrawal.start();
 		manageFloatingButton( CookieConsent, data.floating );
 	} );
 	observeLateScripts( CookieConsent );

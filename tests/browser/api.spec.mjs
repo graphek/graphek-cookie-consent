@@ -409,3 +409,275 @@ test( 'warns about unknown categories and consent types without Consent Mode', a
 		'graphekCookieConsent: Google Consent Mode is off, consent types are never granted.',
 	] );
 } );
+
+/**
+ * Data with services that set cookies, as rendered by Frontend::enqueue().
+ *
+ * @param {boolean} post Whether the page answers a POST request.
+ */
+const withdrawalData = ( post = false ) => {
+	const result = structuredClone( data );
+
+	result.withdrawal = { post };
+	result.config.categories.analytics.services = {
+		statistics: {
+			label: 'Statistics',
+			cookies: [ { name: '_ga' }, { name: '_ga_*' } ],
+		},
+	};
+	result.config.categories.marketing.services = {
+		pixel: {
+			label: 'Pixel',
+			cookies: [ { name: '_fbp' }, { name: '_ga' } ],
+		},
+	};
+
+	return result;
+};
+
+// Counts page loads across reloads; survives in the tab only.
+const COUNT_LOADS = `<script>
+sessionStorage.loads = Number( sessionStorage.loads || 0 ) + 1;
+window.addEventListener( 'cc:onChange', () => { sessionStorage.seen = document.readyState; } );
+</script>`;
+
+const loads = ( page ) =>
+	page.evaluate( () => Number( window.sessionStorage.loads ) );
+
+const siteCookies = async ( context ) =>
+	( await context.cookies( 'https://site.test' ) )
+		.map( ( { name } ) => name )
+		.filter( ( name ) => name !== 'graphek_cc' )
+		.sort();
+
+const setCookies = ( page, ...names ) =>
+	page.evaluate( ( list ) => {
+		for ( const name of list ) {
+			document.cookie = name + '=1; path=/';
+		}
+	}, names );
+
+const accept = ( page, ...categories ) =>
+	page.evaluate(
+		( list ) => window.CookieConsent.acceptCategory( list ),
+		categories
+	);
+
+test( 'loads the page again only after a withdrawal', async ( { page } ) => {
+	await openPage( page, '', COUNT_LOADS, withdrawalData() );
+
+	await accept( page, 'analytics' );
+	await accept( page, 'analytics', 'marketing' );
+	await page.waitForTimeout( 300 );
+	expect( await loads( page ) ).toBe( 1 );
+
+	// Withdrawn together with a new acceptance.
+	await accept( page, 'analytics' );
+	await expect.poll( () => loads( page ).catch( () => 0 ) ).toBe( 2 );
+	await page.waitForFunction( () =>
+		window.graphekCookieConsent?.isReady?.()
+	);
+	expect(
+		await page.evaluate( () =>
+			window.graphekCookieConsent.getState().categories.sort()
+		)
+	).toEqual( [ 'analytics', 'necessary' ] );
+	// Listeners of the site still ran.
+	expect( await page.evaluate( () => window.sessionStorage.seen ) ).toBe(
+		'complete'
+	);
+
+	await page.waitForTimeout( 300 );
+	expect( await loads( page ) ).toBe( 2 );
+} );
+
+test( 'loads the page again when a single service is withdrawn', async ( {
+	page,
+} ) => {
+	const services = withdrawalData();
+
+	services.config.categories.marketing.services.other = {
+		label: 'Other',
+		cookies: [],
+	};
+	await openPage( page, '', COUNT_LOADS, services );
+
+	await accept( page, 'marketing' );
+	await page.evaluate( () =>
+		window.CookieConsent.acceptService( [ 'other' ], 'marketing' )
+	);
+	await expect.poll( () => loads( page ).catch( () => 0 ) ).toBe( 2 );
+} );
+
+test( 'never sends a form again after a withdrawal', async ( { page } ) => {
+	await openPage( page, '', COUNT_LOADS, withdrawalData( true ) );
+	await page.evaluate( () => {
+		window.location.hash = 'section';
+	} );
+	await accept( page, 'marketing' );
+
+	const [ request ] = await Promise.all( [
+		page.waitForRequest( ( r ) => r.isNavigationRequest() ),
+		accept( page ),
+	] );
+
+	expect( request.method() ).toBe( 'GET' );
+	await expect.poll( () => loads( page ).catch( () => 0 ) ).toBe( 2 );
+	expect( page.url() ).toBe( 'https://site.test/' );
+} );
+
+test( 'stays on the site if the path looks like another host', async ( {
+	page,
+} ) => {
+	const address = 'https://site.test//evil.example/page?a=1';
+
+	await openPage( page, '', COUNT_LOADS, withdrawalData( true ), address );
+	await accept( page, 'marketing' );
+	await accept( page );
+
+	await expect.poll( () => loads( page ).catch( () => 0 ) ).toBe( 2 );
+	expect( page.url() ).toBe( address );
+} );
+
+test( 'deletes cookies set on a parent domain', async ( { page, context } ) => {
+	const services = withdrawalData();
+
+	delete services.withdrawal;
+	await openPage( page, '', '', services, 'https://shop.site.test/' );
+	await accept( page, 'marketing' );
+	await page.evaluate( () => {
+		document.cookie = '_fbp=1; Path=/; Domain=site.test';
+		document.cookie = 'other=1; Path=/; Domain=site.test';
+	} );
+	expect( await siteCookies( context ) ).toEqual( [ '_fbp', 'other' ] );
+	await accept( page );
+
+	expect( await siteCookies( context ) ).toEqual( [ 'other' ] );
+} );
+
+test( 'deletes cookies of rejected services on every page load', async ( {
+	page,
+	context,
+} ) => {
+	await openPage( page, '', '', withdrawalData() );
+
+	// Without a choice nothing is deleted.
+	await setCookies( page, '_fbp', '_ga', '_ga_ABC', 'other' );
+	await page.reload();
+	await page.waitForFunction( () =>
+		window.graphekCookieConsent?.isReady?.()
+	);
+	expect( await siteCookies( context ) ).toEqual( [
+		'_fbp',
+		'_ga',
+		'_ga_ABC',
+		'other',
+	] );
+
+	// A script that still runs sets its cookies after the choice.
+	await accept( page, 'analytics' );
+	await setCookies( page, '_fbp', '_ga', '_ga_ABC' );
+	await page.reload();
+	// _ga is listed by the rejected pixel too, but belongs to an accepted service.
+	await expect
+		.poll( () => siteCookies( context ) )
+		.toEqual( [ '_ga', '_ga_ABC', 'other' ] );
+} );
+
+for ( const [ name, event ] of [
+	[
+		'coming back from the back/forward cache',
+		() =>
+			window.dispatchEvent(
+				new window.PageTransitionEvent( 'pageshow', {
+					persisted: true,
+				} )
+			),
+	],
+	[
+		'its tab is shown again',
+		() => document.dispatchEvent( new window.Event( 'visibilitychange' ) ),
+	],
+] ) {
+	test( `takes over a withdrawal made elsewhere when ${ name }`, async ( {
+		page,
+		context,
+	} ) => {
+		await openPage( page, '', COUNT_LOADS, withdrawalData() );
+		await accept( page, 'analytics', 'marketing' );
+
+		// Same choice: nothing happens.
+		await page.evaluate( event );
+		await page.waitForTimeout( 200 );
+		expect( await loads( page ) ).toBe( 1 );
+
+		const [ stored ] = await context.cookies( 'https://site.test' );
+		const choice = JSON.parse( decodeURIComponent( stored.value ) );
+
+		// No cookie at all is no withdrawal.
+		await context.clearCookies();
+		await page.evaluate( event );
+		await page.waitForTimeout( 200 );
+		expect( await loads( page ) ).toBe( 1 );
+
+		choice.categories = [ 'necessary', 'analytics' ];
+		choice.services.marketing = [];
+		await context.addCookies( [
+			{
+				...stored,
+				value: encodeURIComponent( JSON.stringify( choice ) ),
+			},
+		] );
+		await page.evaluate( event );
+		await expect.poll( () => loads( page ).catch( () => 0 ) ).toBe( 2 );
+		await page.waitForFunction( () =>
+			window.graphekCookieConsent?.isReady?.()
+		);
+		await page.evaluate( event );
+		await page.waitForTimeout( 200 );
+		expect( await loads( page ) ).toBe( 2 );
+	} );
+}
+
+test( 'deletes cookies with the first rejection', async ( {
+	page,
+	context,
+} ) => {
+	await openPage( page, '', COUNT_LOADS, withdrawalData() );
+	await setCookies( page, '_fbp', '_ga', '_ga_ABC', 'other' );
+	await accept( page );
+
+	expect( await siteCookies( context ) ).toEqual( [ 'other' ] );
+	await page.waitForTimeout( 200 );
+	expect( await loads( page ) ).toBe( 1 );
+} );
+
+test( 'a withdrawal keeps cookies an accepted service shares', async ( {
+	page,
+	context,
+} ) => {
+	const services = withdrawalData();
+
+	// Without a new page load, which would delete them as well.
+	delete services.withdrawal;
+	await openPage( page, '', '', services );
+	await accept( page, 'analytics', 'marketing' );
+	await setCookies( page, '_fbp', '_ga' );
+	await accept( page, 'analytics' );
+
+	expect( await siteCookies( context ) ).toEqual( [ '_ga' ] );
+} );
+
+test( 'keeps cookies if a filter turned off deleting them', async ( {
+	page,
+	context,
+} ) => {
+	const services = withdrawalData();
+
+	services.config.autoClearCookies = false;
+	await openPage( page, '', '', services );
+	await setCookies( page, '_fbp' );
+	await accept( page );
+
+	expect( await siteCookies( context ) ).toEqual( [ '_fbp' ] );
+} );

@@ -110,7 +110,7 @@ and returns no warnings. Prefer the abilities or WP-CLI.
   without attributes is removed). Code starting with an HTML tag, e.g. `<script src>`, is
   rejected (`graphek_cc_invalid_code`, warning `invalid_code`); load external scripts with
   `document.createElement('script')`. The plugin prints it blocked in the footer and it runs
-  once the visitor accepts the service; withdrawing consent cannot undo it. Only WP-CLI and
+  once the visitor accepts the service; a withdrawal loads the page again without it. Only WP-CLI and
   users with the `unfiltered_html` capability may change it; others get
   `graphek_cc_code_not_allowed`, and the settings page keeps the stored code. Prefer a
   template's parameters where one exists.
@@ -206,6 +206,13 @@ window.graphekCookieConsent.push( ( consent ) => {
   `showSettings()`, `isReady()`.
 - Events on `window`: `graphek-cc:ready` (detail: API), `graphek-cc:change` (detail: state).
 - Consent types exist only while Google Consent Mode is on.
+- After every withdrawal the page is loaded again, to stop scripts that already ran. Listeners
+  run before that, but asynchronous work they start may be cut off. On the new page `onReject`
+  runs again. A page shown again from the back/forward cache or in another tab is loaded again
+  as well if the choice was withdrawn in the meantime.
+- Cookies listed for a service (path `/`, on the host and all parent domains) are deleted when
+  it is rejected and on every page load while it is rejected, unless an accepted service lists
+  the same name. JavaScript cannot delete HttpOnly cookies (e.g. `FPID` of a server-side Tag Manager).
 - `window.CookieConsent` is the library API; prefer the API above, it stays stable.
 
 **Add a link that opens the cookie settings.**
@@ -228,7 +235,8 @@ placeholder. Exclude an element from automatic blocking with `data-graphek-cc-ig
 `<link>` or `<style>` with `@import`, set `data-category` (and `data-service`) on it. Visitors
 see the fallback fonts of the CSS until they accept, so check the page without consent.
 
-**Run a script only on withdrawal.** `data-category="!analytics"`.
+**Run a script only on withdrawal.** `data-category="!analytics"`. Use inline code: the page is
+loaded again right after the withdrawal, which can cut off an external script.
 
 **Define categories or services in code** (not stored, not shown on the settings page):
 

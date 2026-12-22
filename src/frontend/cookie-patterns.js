@@ -1,5 +1,5 @@
 /**
- * Cookie name patterns for the library's auto-clear.
+ * Cookie name patterns for deleting cookies (withdrawal.js).
  */
 
 /**
@@ -17,8 +17,8 @@ export function wildcardPattern( name ) {
 }
 
 /**
- * Turns cookie names with "*" into patterns for the library's auto-clear. JSON cannot carry
- * regular expressions, so the server sends plain names.
+ * Turns cookie names with "*" into patterns. JSON cannot carry regular expressions, so the
+ * server sends plain names.
  *
  * @param {Object} config Library configuration.
  * @return {Object} The same configuration.

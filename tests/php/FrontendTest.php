@@ -42,6 +42,28 @@ final class FrontendTest extends WP_UnitTestCase {
 		$this->assertSame( 'graphek_cc', $data['config']['cookie']['name'] );
 	}
 
+	/**
+	 * @dataProvider request_methods
+	 */
+	public function test_marks_pages_that_answer_a_form( string $method, bool $post ): void {
+		// The test case restores $_SERVER.
+		$_SERVER['REQUEST_METHOD'] = $method;
+
+		$this->enqueue();
+
+		$this->assertStringContainsString( '"withdrawal":' . wp_json_encode( array( 'post' => $post ) ), $this->inline_config() );
+	}
+
+	/**
+	 * @return array<string, array{string, bool}>
+	 */
+	public static function request_methods(): array {
+		return array(
+			'page view' => array( 'GET', false ),
+			'form'      => array( 'POST', true ),
+		);
+	}
+
 	public function test_inline_config_cannot_break_out_of_the_script_tag(): void {
 		add_filter(
 			'graphek_cc_config',

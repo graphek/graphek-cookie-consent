@@ -88,19 +88,27 @@ const RECAPTCHA_API = `window.grecaptcha = Object.assign( window.grecaptcha || {
 /**
  * Opens a page whose body contains the given markup.
  *
- * @param {import('@playwright/test').Page} page Page.
- * @param {string}                          body Body markup.
- * @param {string}                          head Markup before the bundle in head.
- * @param {Object}                          data Data for window.graphekCookieConsentData.
+ * @param {import('@playwright/test').Page} page    Page.
+ * @param {string}                          body    Body markup.
+ * @param {string}                          head    Markup before the bundle in head.
+ * @param {Object}                          data    Data for window.graphekCookieConsentData.
+ * @param {string}                          address URL of the page.
  * @return {Promise<string[]>} Live list of requested third-party URLs.
  */
-export async function openPage( page, body, head = '', data = DATA ) {
+export async function openPage(
+	page,
+	body,
+	head = '',
+	data = DATA,
+	address = ORIGIN + '/'
+) {
 	const external = [];
+	const { origin } = new URL( address );
 
 	await page.route( '**/*', ( route ) => {
 		const url = route.request().url();
 
-		if ( url === ORIGIN + '/' ) {
+		if ( url === address ) {
 			return route.fulfill( {
 				contentType: 'text/html',
 				body: `<!doctype html><html lang="en"><head>
@@ -112,8 +120,8 @@ ${ head }
 			} );
 		}
 
-		if ( url.startsWith( ORIGIN + '/frontend.' ) ) {
-			const file = url.slice( ORIGIN.length + 1 );
+		if ( url.startsWith( origin + '/frontend.' ) ) {
+			const file = url.slice( origin.length + 1 );
 
 			return route.fulfill( {
 				contentType: file.endsWith( '.css' )
@@ -124,7 +132,7 @@ ${ head }
 		}
 
 		// The site's own REST API: answered by routes the test registers before openPage().
-		if ( url.startsWith( ORIGIN + '/wp-json/' ) ) {
+		if ( url.startsWith( origin + '/wp-json/' ) ) {
 			return route.fallback();
 		}
 
@@ -143,7 +151,7 @@ ${ head }
 		} );
 	} );
 
-	await page.goto( ORIGIN + '/' );
+	await page.goto( address );
 	await page.waitForFunction( () => window.CookieConsent );
 
 	return external;

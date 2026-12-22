@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, gdpr, dsgvo, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,8 @@ The reCAPTCHA script only loads after consent. Until then, forms using reCAPTCHA
 
 Withdrawing must be as easy as consenting. Turn on the floating button under Settings > Cookie Consent > General: a small button at the bottom of every page reopens the settings. Or add a link to the footer or menu: the shortcode `[graphek_cookie_settings]`, a menu link to `#cookie-settings` or any element with the class `graphek-cc-settings-link`. The Privacy check warns about pages without such a link while the floating button is off.
 
+After a withdrawal the page is loaded again, because scripts that are already running can only be stopped that way. Cookies of rejected services are deleted, then and on every later page load, also if they were set for the whole domain and other subdomains use them. This covers the cookies listed for the service, unless an accepted service lists the same name. Cookies marked HttpOnly or set on the domain of another provider can only be deleted by their server or by the visitor in the browser.
+
 = How do I list the cookies in my privacy policy? =
 
 Add the shortcode `[graphek_cookie_list]` to the privacy policy page. It shows a table of the services of each category with provider, purpose and cookies, including the consent cookie of the plugin, and below it a button that opens the cookie settings. The table follows your settings and the current language. `category="analytics,marketing"` limits it to some categories, `heading="h2"` changes the heading level and `settings="no"` hides the button.
@@ -196,6 +198,11 @@ The files in `build/` are generated from the readable source code in `src/`, whi
 8. The cookie table for the privacy policy, added with a shortcode.
 
 == Changelog ==
+
+= 0.1.7 =
+* Withdrawing consent now stops scripts that are already running: the page is loaded again, in other open tabs as soon as the visitor returns to them.
+* Cookies of rejected services are deleted with the first choice as well and on every page load, so cookies that a script sets late do not stay. On subdomains this includes cookies set for the whole domain.
+* Cookies that a rejected and an accepted service both list are kept.
 
 = 0.1.6 =
 * New option for sites that replace a banner built with CookieConsent v3: the plugin keeps the cookie of the previous banner up to date, with its category names, so Tag Manager containers and scripts that read it keep working without changes.

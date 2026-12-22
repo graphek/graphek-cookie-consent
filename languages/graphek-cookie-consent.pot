@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T14:34:57+00:00\n"
-"Project-Id-Version: Graphek Cookie Consent 0.1.6\n"
+"POT-Creation-Date: 2026-12-22T15:08:29+00:00\n"
+"Project-Id-Version: Graphek Cookie Consent 0.1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/graphek-cookie-consent\n"
 "X-Domain: graphek-cookie-consent\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -2852,7 +2852,7 @@ msgid "JavaScript"
 msgstr ""
 
 #: src/admin/tabs/ServicesTab.js:762
-msgid "Without <script> tags. Runs in the footer once the visitor accepts this service. Withdrawing consent cannot undo it; use the JavaScript API for that."
+msgid "Without <script> tags. Runs in the footer once the visitor accepts this service. After a withdrawal the page is loaded again without it."
 msgstr ""
 
 #: src/admin/tabs/ServicesTab.js:766

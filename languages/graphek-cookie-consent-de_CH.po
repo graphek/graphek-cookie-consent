@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Graphek Cookie Consent 0.1.6\n"
+"Project-Id-Version: Graphek Cookie Consent 0.1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/graphek-cookie-consent\n"
-"POT-Creation-Date: 2026-12-22T14:34:57+00:00\n"
+"POT-Creation-Date: 2026-12-22T15:08:29+00:00\n"
 "PO-Revision-Date: 2026-12-16 15:00+0000\n"
 "Last-Translator: Graphek\n"
 "Language-Team: Graphek\n"
@@ -2756,8 +2756,8 @@ msgid "JavaScript"
 msgstr "JavaScript"
 
 #: src/admin/tabs/ServicesTab.js:762
-msgid "Without <script> tags. Runs in the footer once the visitor accepts this service. Withdrawing consent cannot undo it; use the JavaScript API for that."
-msgstr "Ohne <script>-Tags. Läuft im Footer, sobald Besucher diesem Dienst zustimmen. Ein Widerruf macht ihn nicht rückgängig; nutzen Sie dafür die JavaScript-API."
+msgid "Without <script> tags. Runs in the footer once the visitor accepts this service. After a withdrawal the page is loaded again without it."
+msgstr "Ohne <script>-Tags. Läuft im Footer, sobald Besucher diesem Dienst zustimmen. Nach einem Widerruf wird die Seite ohne ihn neu geladen."
 
 #: src/admin/tabs/ServicesTab.js:766
 msgid "Only users who may add unfiltered HTML can change this code."
