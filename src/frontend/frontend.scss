@@ -1,0 +1,225 @@
+// Neutral default for the [graphek_cookie_settings] button.
+// Looks like a text link so it fits into footers; themes can override it.
+.graphek-cc-settings-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+// Dialog for lightbox videos that need consent (elementor.js).
+// The placeholder inside is an iframe that styles itself with the theme colors
+// (src/frontend/embeds.js), so only the frame is styled here.
+.graphek-cc-dialog {
+	box-sizing: border-box;
+	width: min(800px, calc(100vw - 32px));
+	max-width: none;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	border-radius: var(--graphek-cc-radius, 0);
+	background: var(--graphek-cc-bg, #fff);
+	color: var(--graphek-cc-text, #2c2f31);
+
+	&::backdrop {
+		background: rgb(0 0 0 / 70%);
+	}
+}
+
+.graphek-cc-dialog__frame iframe {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: 0;
+}
+
+.graphek-cc-dialog__close {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 1;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: 28px/1 sans-serif;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -4px;
+	}
+}
+
+// Elementor video widget: the placeholder sits in div.elementor-video,
+// which has no height until the YouTube player replaces it (elementor.js).
+.elementor-widget-video .elementor-video:has(> [data-graphek-cc-adapter]) {
+	height: 100%;
+}
+
+// Notice on forms protected by reCAPTCHA (forms.js). Inherits the theme's
+// typography; colors and radius come from the consent box (Frontend\Theme).
+.graphek-cc-form-notice {
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	border: 1px solid var(--graphek-cc-accent, currentcolor);
+	border-radius: var(--graphek-cc-radius, 4px);
+	background: var(--graphek-cc-bg, transparent);
+	color: var(--graphek-cc-text, inherit);
+
+	p {
+		margin: 0 0 0.5em;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	button {
+		padding: 0.5em 1em;
+		border: 1px solid var(--graphek-cc-accent, currentcolor);
+		border-radius: var(--graphek-cc-radius, 4px);
+		background: var(--graphek-cc-accent, transparent);
+		color: var(--graphek-cc-accent-text, inherit);
+		font: inherit;
+		cursor: pointer;
+	}
+}
+
+// Floating button that reopens the settings (floating-button.js), off by
+// default. Below the library's dialogs, above ordinary page content. Doubled
+// class and explicit states: theme resets style every button, also on hover
+// and focus (e.g. Hello Elementor: button:hover { background-color: … }).
+button.graphek-cc-floating.graphek-cc-floating {
+	position: fixed;
+	bottom: max(16px, env(safe-area-inset-bottom));
+	z-index: 2147483000;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 44px;
+	min-width: 0;
+	height: 44px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid color-mix(in oklab, var(--graphek-cc-text, #2c2f31) 25%, transparent);
+	border-radius: 50%;
+	background: var(--graphek-cc-bg, #fff);
+	box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+	color: var(--graphek-cc-text, #2c2f31);
+	font-size: 0;
+	line-height: 0;
+	text-transform: none;
+	cursor: pointer;
+
+	&:hover,
+	&:focus {
+		border-color: color-mix(in oklab, var(--graphek-cc-text, #2c2f31) 25%, transparent);
+		background: var(--graphek-cc-bg, #fff);
+		color: var(--graphek-cc-accent, #30363c);
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--graphek-cc-accent, #30363c);
+		outline-offset: 2px;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	@media (forced-colors: active) {
+		border-color: ButtonText;
+	}
+
+	@media print {
+		display: none;
+	}
+}
+
+.graphek-cc-floating--left {
+	left: max(16px, env(safe-area-inset-left));
+}
+
+.graphek-cc-floating--right {
+	right: max(16px, env(safe-area-inset-right));
+}
+
+// [graphek_cookie_list]: tables of the services, e.g. in the privacy policy.
+// Font and text color come from the theme; the button uses the banner's
+// accent color (Frontend\Theme).
+.graphek-cc-cookie-list__scroll {
+	overflow-x: auto;
+	margin-bottom: 1.5em;
+}
+
+.graphek-cc-cookie-list__table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-size: 0.875em;
+	line-height: 1.5;
+
+	th,
+	td {
+		padding: 0.625em 0.875em;
+		border: 1px solid color-mix(in oklab, currentcolor 18%, transparent);
+		text-align: start;
+		vertical-align: top;
+	}
+
+	th {
+		background: color-mix(in oklab, currentcolor 6%, transparent);
+		font-weight: 600;
+	}
+}
+
+// Primary button. Doubled class and explicit states against theme resets
+// (see .graphek-cc-floating) and the link look of .graphek-cc-settings-link.
+button.graphek-cc-cookie-list__button.graphek-cc-cookie-list__button {
+	display: inline-block;
+	margin: 0;
+	padding: 0.75em 1.25em;
+	border: 1px solid var(--graphek-cc-accent, #30363c);
+	border-radius: var(--graphek-cc-radius, 4px);
+	background: var(--graphek-cc-accent, #30363c);
+	color: var(--graphek-cc-accent-text, #fff);
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	text-transform: none;
+	cursor: pointer;
+
+	&:hover,
+	&:focus {
+		border-color: var(--graphek-cc-accent-hover, #1f2328);
+		background: var(--graphek-cc-accent-hover, #1f2328);
+		color: var(--graphek-cc-accent-text, #fff);
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	// Inside the button: accent text on accent is a pair the admin checks;
+	// the page background around the button is unknown.
+	&:focus-visible {
+		outline: 2px solid var(--graphek-cc-accent-text, #fff);
+		outline-offset: -4px;
+	}
+
+	@media (forced-colors: active) {
+		border-color: ButtonText;
+	}
+}

@@ -1,0 +1,13 @@
+/CLAUDE.md
+/.claude/
+/node_modules/
+/vendor/
+/build/
+/dist/
+/artifacts/
+/test-results/
+/playwright-report/
+.phpunit.result.cache
+.phpcs-cache
+.DS_Store
+*.zip

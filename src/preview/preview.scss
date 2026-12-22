@@ -1,0 +1,45 @@
+// Stand-in page behind the consent box in the admin preview.
+body {
+	margin: 0;
+	background: #f6f7f7;
+	color: #50575e;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.graphek-cc-preview-page {
+	display: grid;
+	gap: 24px;
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 32px;
+
+	&__bar,
+	&__line,
+	&__block {
+		border-radius: 4px;
+		background: #dcdcde;
+	}
+
+	&__bar {
+		height: 48px;
+	}
+
+	&__block {
+		height: 200px;
+	}
+
+	&__line {
+		height: 14px;
+
+		&:nth-child(odd) {
+			width: 80%;
+		}
+	}
+}
+
+// The preview shows a first visit: like on the site
+// (src/frontend/consent-log.js), the section with the consent ID only
+// appears after a choice was made.
+#cc-main .pm__section:has(.graphek-cc-consent-id) {
+	display: none;
+}

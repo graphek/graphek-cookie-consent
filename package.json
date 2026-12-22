@@ -1,0 +1,44 @@
+{
+  "name": "graphek-cookie-consent",
+  "version": "0.1.4",
+  "private": true,
+  "description": "Lightweight cookie consent for WordPress, based on orestbida/cookieconsent.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "wp-scripts build admin=./src/admin/index.js frontend=./src/frontend/index.js preview=./src/preview/index.js deactivate=./src/deactivate/index.js --output-path=build",
+    "start": "wp-scripts start admin=./src/admin/index.js frontend=./src/frontend/index.js preview=./src/preview/index.js deactivate=./src/deactivate/index.js --output-path=build",
+    "lint:js": "wp-scripts lint-js src tests/browser",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "format": "wp-scripts format src",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "i18n:json": "sh bin/make-i18n-json.sh",
+    "test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/graphek-cookie-consent vendor/bin/phpunit",
+    "test:js": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/js/*.test.mjs",
+    "test:e2e": "wp-scripts test-playwright",
+    "test:browser": "playwright test -c tests/browser/playwright.config.mjs",
+    "test:lab": "playwright test -c tests/lab/playwright.config.mjs",
+    "dist": "rm -rf dist && mkdir -p dist/graphek-cookie-consent && rsync -a --exclude-from=.distignore --exclude=/dist ./ dist/graphek-cookie-consent/"
+  },
+  "dependencies": {
+    "vanilla-cookieconsent": "3.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@wordpress/a11y": "^5.4.1",
+    "@wordpress/api-fetch": "^8.3.0",
+    "@wordpress/components": "^45.1.0",
+    "@wordpress/compose": "^9.4.1",
+    "@wordpress/dom-ready": "^5.3.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.4.0",
+    "@wordpress/element": "^10.3.0",
+    "@wordpress/env": "^12.3.0",
+    "@wordpress/i18n": "^7.3.0",
+    "@wordpress/icons": "^21.1.0",
+    "@wordpress/scripts": "^37.3.0",
+    "@wordpress/url": "^5.3.0"
+  }
+}

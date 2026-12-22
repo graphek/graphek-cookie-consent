@@ -1,0 +1,47 @@
+// Dialog on the plugins screen, in the style of the WordPress admin.
+.graphek-cc-deactivate {
+	box-sizing: border-box;
+	width: min(480px, calc(100vw - 32px));
+	padding: 24px;
+	// Visible edge in forced colors mode, where shadows are dropped.
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: #fff;
+	color: #1e1e1e;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+	overscroll-behavior: contain;
+
+	&::backdrop {
+		overflow: hidden;
+		background: rgba(0, 0, 0, 0.5);
+		overscroll-behavior: contain;
+	}
+
+	h1 {
+		margin: 0 0 12px;
+		padding: 0;
+		font-size: 18px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	p {
+		margin: 0 0 16px;
+	}
+
+	label {
+		font-weight: 600;
+	}
+
+	&__help {
+		padding-left: 25px;
+		color: #50575e;
+	}
+
+	&__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 8px;
+	}
+}

@@ -1,0 +1,1172 @@
+.graphek-cc-admin {
+	// Content width plus the save box.
+	max-width: 1264px;
+
+	.components-notice {
+		margin: 0 0 16px;
+	}
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		margin-bottom: 12px;
+
+		h1 {
+			margin: 0;
+		}
+	}
+
+	&__form {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+
+	&__tabs .components-tab-panel__tab-content {
+		padding-top: 16px;
+	}
+
+	// Long translations wrap instead of running under the tools. The line
+	// under the tabs and the colored mark of the active tab separate them
+	// from the content.
+	&__tabs > .components-tab-panel__tabs {
+		flex-wrap: wrap;
+		border-bottom: 1px solid #dcdcde;
+
+		.components-tab-panel__tabs-item.is-active::after {
+			height: 3px;
+			background: var(--wp-admin-theme-color, #3858e9);
+		}
+	}
+
+	&__fields {
+		display: grid;
+		gap: 20px;
+	}
+
+	&__language {
+		max-width: 160px;
+	}
+
+	&__categories,
+	&__services {
+		display: grid;
+		gap: 16px;
+	}
+
+	&__badge {
+		padding: 0 6px;
+		border-radius: 2px;
+		background: #f0f0f1;
+		color: #50575e;
+		font-size: 12px;
+	}
+
+	&__cookies,
+	&__rules {
+		display: grid;
+		gap: 12px;
+		margin: 0;
+		padding: 12px 16px 16px;
+		border: 1px solid #dcdcde;
+
+		legend {
+			padding: 0 4px;
+			font-weight: 600;
+		}
+	}
+
+	&__code textarea {
+		font-family: Menlo, Consolas, monaco, monospace;
+		font-size: 13px;
+	}
+
+	&__cookie {
+		display: grid;
+		grid-template-columns: 1fr 1fr 2fr auto;
+		align-items: end;
+		gap: 8px;
+
+		@media (max-width: 782px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__row-actions {
+		display: flex;
+		gap: 4px;
+	}
+
+	&__add {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 12px;
+
+		// The button moves below the field on narrow screens.
+		> :first-child {
+			flex: 1 1 12rem;
+			min-width: 0;
+		}
+	}
+
+	&__tab-warning {
+		display: inline-flex;
+		margin-left: 4px;
+		vertical-align: middle;
+		// Dark yellow: at least 3:1 against the admin background.
+		color: #996800;
+	}
+
+	&__add-help {
+		margin: 8px 0 0;
+	}
+
+	// Deleted default categories, above the field for a new ID.
+	&__defaults {
+		margin-bottom: 20px;
+		padding-bottom: 20px;
+		border-bottom: 1px solid #f0f0f1;
+	}
+
+	&__defaults-title {
+		margin: 0 0 8px;
+		font-weight: 500;
+	}
+
+	&__defaults-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	// The form spans both rows. On the right the tools sit level with the
+	// tab bar and the save box level with the tab content.
+	&__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 280px;
+		grid-template-rows: auto 1fr;
+		align-items: start;
+		gap: 0 24px;
+	}
+
+	&__layout &__form {
+		grid-row: 1 / span 2;
+		grid-column: 1;
+	}
+
+	// As high as the tab bar of TabPanel.
+	&__tools {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		height: 48px;
+	}
+
+	&__layout &__tools {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
+	// Stays in view while scrolling, below the admin bar. The margin
+	// matches the top padding of the tab content.
+	&__sidebar {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+		display: grid;
+		gap: 16px;
+		align-content: start;
+		margin-top: 16px;
+
+		// Low windows: the second card (shortcodes) stays reachable. The
+		// padding keeps the card border (box-shadow) from being clipped.
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 32px);
+		padding: 1px;
+		overflow-y: auto;
+	}
+
+	&__layout &__sidebar {
+		grid-row: 2;
+		grid-column: 2;
+	}
+
+	&__actions {
+		display: grid;
+		gap: 16px;
+
+		// 26 + 2 × 2 padding + 2 × 1 border = 32px, the height of the other tools.
+		.components-button {
+			justify-content: center;
+			height: 26px;
+			min-height: 26px;
+		}
+	}
+
+	&__status {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0;
+		color: #50575e;
+
+		&.is-dirty .dashicon {
+			color: #996800;
+		}
+
+		&.is-saved .dashicon {
+			color: #00803e;
+		}
+
+		&.is-error {
+			color: #cc1818;
+		}
+	}
+
+	// Narrow screens: one column, the box sticks to the bottom edge. Below
+	// 1280px the German tabs and the tools no longer fit side by side.
+	@media (max-width: 1280px) {
+
+		&__layout {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+		}
+
+		// The tools move above the tab bar.
+		&__layout &__form,
+		&__layout &__tools,
+		&__layout &__sidebar {
+			grid-row: auto;
+			grid-column: 1;
+		}
+
+		&__tools {
+			height: auto;
+			margin-bottom: 8px;
+		}
+
+		&__sidebar {
+			max-height: none;
+			overflow-y: visible;
+		}
+
+		&__sidebar:not(&__sidebar--info) {
+			top: auto;
+			bottom: 0;
+			z-index: 10;
+			box-shadow: 0 -4px 12px rgb(0 0 0 / 8%);
+		}
+
+		// Compact: status and button in one row, no header and help text, so the box
+		// covers little of small screens.
+		&__sidebar:not(&__sidebar--info) .components-card__header,
+		&__sidebar .components-base-control__help {
+			display: none;
+		}
+
+		// Nothing to act on in the info box: it stays in the flow.
+		&__sidebar.graphek-cc-admin__sidebar--info {
+			position: static;
+		}
+
+		&__actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px 16px;
+
+			.components-checkbox-control {
+				order: 1;
+				flex-basis: 100%;
+			}
+		}
+	}
+}
+
+.graphek-cc-admin__about {
+
+	summary {
+		cursor: pointer;
+		font-weight: 500;
+	}
+
+	p,
+	ul {
+		max-width: 70ch;
+	}
+
+	ul {
+		margin-left: 1.5em;
+		list-style: disc;
+	}
+}
+
+.graphek-cc-admin__card-notices {
+	display: grid;
+	gap: 8px;
+	// Same inset as the card header and body.
+	padding: 16px 24px;
+
+	&:empty {
+		display: none;
+	}
+
+	.graphek-cc-admin & .components-notice {
+		margin: 0;
+	}
+
+	// Its bottom padding replaces the top padding of the body.
+	&:not(:empty) + .components-card__body {
+		padding-top: 0;
+	}
+}
+
+.graphek-cc-admin__card-title {
+	margin: 0;
+	font-size: 14px;
+}
+
+.graphek-cc-admin__log {
+
+	code {
+		font-size: 12px;
+		word-break: break-all;
+	}
+}
+
+.graphek-cc-admin__pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.graphek-cc-admin__stack {
+	display: grid;
+	gap: 16px;
+}
+
+// Full-screen editor: settings on the left (own scrolling), preview on the
+// right.
+.graphek-cc-appearance {
+
+	// The modal wraps the children in its own container (not in older
+	// WordPress versions); both pass the height down, so the two columns
+	// scroll on their own.
+	.components-modal__content {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.components-modal__children-container,
+	&__root {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 16px;
+		min-height: 0;
+	}
+
+	&__body {
+		display: grid;
+		flex: 1;
+		grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+		gap: 24px;
+		min-height: 0;
+	}
+
+	// The inner spacing keeps focus rings inside the scrolling area, which
+	// would otherwise cut them off.
+	&__sidebar {
+		overflow-y: auto;
+		min-width: 0;
+		margin: 0;
+		padding: 6px 16px 16px 6px;
+		border: 0;
+	}
+
+	// Sections separated by a line instead of boxes.
+	&__section {
+		padding: 20px 0;
+		border-top: 1px solid #dcdcde;
+
+		&:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+	}
+
+	&__heading {
+		margin: 0 0 16px;
+		font-size: 13px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+	}
+
+	// Two colors side by side; buttons on one line even when a label wraps.
+	.graphek-cc-admin__colors {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: end;
+	}
+
+	&__preview {
+		overflow-y: auto;
+		min-width: 0;
+		padding: 6px;
+		// A scrollbar that comes and goes would change the width and with it the
+		// scale of the preview.
+		scrollbar-gutter: stable;
+	}
+
+	// Small screens: one column, the whole content scrolls.
+	@media (max-width: 782px) {
+
+		&__body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.components-modal__content {
+			overflow: auto;
+		}
+
+		.components-modal__children-container,
+		&__root,
+		&__body {
+			flex: none;
+			min-height: auto;
+		}
+
+		&__sidebar,
+		&__preview {
+			overflow: visible;
+		}
+	}
+}
+
+.graphek-cc-admin__colors {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 16px;
+}
+
+.graphek-cc-admin__color.components-button {
+	gap: 8px;
+	width: 100%;
+	justify-content: flex-start;
+
+	code {
+		background: none;
+		padding: 0;
+	}
+}
+
+.graphek-cc-admin__warnings {
+	margin: 0;
+	padding-left: 1.2em;
+	list-style: disc;
+}
+
+.graphek-cc-preview {
+	display: grid;
+	gap: 12px;
+
+	&__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+	}
+
+	// Like WordPress' toggle group control: one frame, the pressed option filled.
+	&__segmented {
+		display: inline-flex;
+		gap: 2px;
+		padding: 2px;
+		border: 1px solid #949494;
+		border-radius: 2px;
+		background: #fff;
+
+		.components-button {
+			justify-content: center;
+		}
+	}
+
+	&__stage {
+		position: relative;
+		overflow: hidden;
+		border: 1px solid #dcdcde;
+		background: #f6f7f7;
+
+		iframe {
+			position: absolute;
+			top: 0;
+			left: 50%;
+			display: block;
+			border: 0;
+			background: #fff;
+			transform-origin: top center;
+			translate: -50% 0;
+		}
+	}
+}
+
+.graphek-cc-admin__developers {
+	display: grid;
+	gap: 16px;
+
+	p {
+		max-width: 70ch;
+	}
+}
+
+.graphek-cc-admin__code {
+	overflow-x: auto;
+	margin: 12px 0;
+	padding: 12px 16px;
+	background: #f0f0f1;
+	border-radius: 2px;
+	font-size: 12px;
+	line-height: 1.6;
+	tab-size: 4;
+
+	code {
+		padding: 0;
+		background: none;
+	}
+
+	&--wrap {
+		white-space: pre-wrap;
+	}
+}
+
+.graphek-cc-admin__reference {
+	display: grid;
+	gap: 8px;
+	margin: 12px 0;
+
+	dt {
+		font-weight: 500;
+	}
+
+	dd {
+		margin: 2px 0 0;
+	}
+}
+
+.graphek-cc-admin__id {
+	display: inline-block;
+	margin: 0 12px 4px 0;
+}
+
+// Icon of a service; brand colors are set inline.
+.graphek-cc-service-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	forced-color-adjust: none;
+}
+
+.graphek-cc-gallery {
+	box-sizing: border-box;
+	width: min(960px, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+	color: #1e1e1e;
+
+	&:modal {
+		// Scrolling inside the dialog does not scroll the settings page behind it.
+		overscroll-behavior: contain;
+	}
+
+	&::backdrop {
+		overflow: hidden;
+		overscroll-behavior: contain;
+		background: rgba(0, 0, 0, 0.35);
+	}
+
+	&__header {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 16px 24px;
+		border-bottom: 1px solid #dcdcde;
+		background: #fff;
+
+		h1 {
+			margin: 0;
+			padding: 0;
+			font-size: 20px;
+			line-height: 1.4;
+		}
+	}
+
+	&__body,
+	&__custom {
+		display: grid;
+		gap: 24px;
+		padding: 24px;
+	}
+
+	&__custom {
+		max-width: 560px;
+	}
+
+	h2 {
+		margin: 0 0 12px;
+		font-size: 14px;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 12px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			margin: 0;
+		}
+	}
+
+	&__tile {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 8px;
+		padding: 12px 16px;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		background: #fff;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+
+		&:hover:not(:disabled) {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+			outline-offset: 2px;
+		}
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		&--custom {
+			max-width: 320px;
+			border-style: dashed;
+		}
+	}
+
+	// Above the list: as wide as the grid.
+	&__tile--custom {
+		width: 100%;
+	}
+
+	&__heading {
+		display: flex;
+		gap: 12px;
+	}
+
+	&__title {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	&__name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		font-weight: 600;
+	}
+
+	&__provider,
+	&__description {
+		color: #50575e;
+		font-size: 13px;
+	}
+
+	&__advanced summary {
+		margin-bottom: 12px;
+		cursor: pointer;
+	}
+
+	&__buttons {
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+	}
+}
+
+// Fields focused with the keyboard must not end up behind the box at the
+// bottom edge.
+@media (max-width: 1280px) {
+
+	html:has(.graphek-cc-admin__sidebar:not(.graphek-cc-admin__sidebar--info)) {
+		scroll-padding-bottom: 160px;
+	}
+}
+
+.graphek-cc-admin__consent-types {
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 4px;
+		padding: 0;
+		font-weight: 500;
+	}
+
+	.description {
+		margin: 0 0 12px;
+	}
+}
+
+// Table-like: the consent type on the left, its category on the right.
+.graphek-cc-admin__consent-type {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	gap: 6px 24px;
+	padding: 10px 0;
+	border-top: 1px solid #f0f0f1;
+
+	@media (max-width: 782px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	label {
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	// The ID Google uses, below the description.
+	code {
+		display: block;
+		width: fit-content;
+		margin: 2px 0 0;
+		padding: 0;
+		background: none;
+		color: #646970;
+		font-size: 12px;
+	}
+}
+
+// Sections of a service card as tabs: the tab names the section, so the
+// boxes of the cookie, blocking and code fields lose frame and visible legend.
+.graphek-cc-admin__service-body {
+	display: grid;
+	gap: 16px;
+}
+
+.graphek-cc-admin__service-tabs {
+
+	// Segmented, unlike the page tabs: the card's sections sit one level lower.
+	> .components-tab-panel__tabs {
+		flex-wrap: wrap;
+		gap: 2px;
+		width: fit-content;
+		max-width: 100%;
+		box-sizing: border-box;
+		margin: -4px 0 4px;
+		padding: 3px;
+		border: 1px solid #e0e0e0;
+		border-radius: 8px;
+		background: #f6f7f7;
+
+		.components-tab-panel__tabs-item {
+			height: 32px !important;
+			padding: 0 12px;
+			border-radius: 6px;
+
+			&::before {
+				inset: 0;
+				border-radius: 6px;
+			}
+
+			&::after {
+				display: none;
+			}
+
+			// The transparent outline shows in forced colors, where shadows are removed.
+			&.is-active {
+				outline: 1px solid transparent;
+				background: #fff;
+				box-shadow: 0 1px 2px rgb(0 0 0 / 14%), 0 0 0 1px rgb(0 0 0 / 8%);
+				font-weight: 600;
+			}
+		}
+	}
+
+	.graphek-cc-admin__cookies,
+	.graphek-cc-admin__rules:not(.graphek-cc-admin__google) {
+		padding: 0;
+		border: 0;
+
+		> legend {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+}
+
+// Colors of the categories (tones.js) and of states. Text on them stays dark;
+// the tone colors the dot and icon, at least 3:1 against white.
+.graphek-cc-tone--neutral {
+	--graphek-cc-tone: #646970;
+}
+
+.graphek-cc-tone--warning {
+	--graphek-cc-tone: #996800;
+}
+
+// Category colors: no red, green or yellow, which read as states.
+.graphek-cc-tone--slate {
+	--graphek-cc-tone: #5b6b78;
+}
+
+.graphek-cc-tone--blue {
+	--graphek-cc-tone: #1f6fb2;
+}
+
+.graphek-cc-tone--violet {
+	--graphek-cc-tone: #7b3fc4;
+}
+
+.graphek-cc-tone--petrol {
+	--graphek-cc-tone: #00758a;
+}
+
+.graphek-cc-tone--taupe {
+	--graphek-cc-tone: #7a6650;
+}
+
+.graphek-cc-tone--indigo {
+	--graphek-cc-tone: #4f46c8;
+}
+
+.graphek-cc-admin__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 1px 10px 1px 8px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--graphek-cc-tone) 13%, #fff);
+	color: #1e1e1e;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	// Long names wrap inside the chip instead of leaving the card.
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow-wrap: anywhere;
+
+	.dashicon {
+		width: 14px;
+		height: 14px;
+		color: var(--graphek-cc-tone);
+		font-size: 14px;
+	}
+
+	@media (forced-colors: active) {
+		border: 1px solid CanvasText;
+	}
+}
+
+.graphek-cc-admin__chip-dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--graphek-cc-tone);
+}
+
+.graphek-cc-admin__item-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	min-width: 0;
+
+	strong {
+		font-size: 14px;
+	}
+}
+
+.graphek-cc-admin__meta {
+	color: #646970;
+	font-size: 12px;
+
+	&:is(code) {
+		padding: 0;
+		background: none;
+	}
+}
+
+// Groups of settings: icon in the admin color, heading and a sentence.
+.graphek-cc-admin .graphek-cc-admin__section-header {
+	justify-content: flex-start;
+	gap: 12px;
+}
+
+.graphek-cc-admin__section-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	--graphek-cc-tone: var(--wp-admin-theme-color, #3858e9);
+	background: color-mix(in oklab, var(--graphek-cc-tone) 12%, #fff);
+	color: var(--graphek-cc-tone);
+}
+
+.graphek-cc-admin__section-title {
+	line-height: 20px;
+}
+
+.graphek-cc-admin__section-heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.graphek-cc-admin__section-actions {
+	flex: none;
+}
+
+// Nothing below the header, e.g. the language select on a site with one
+// language: no empty body, the header keeps no line below. Not as child
+// selectors: Card wraps header and body in an inner element.
+.graphek-cc-admin__section {
+
+	.components-card__body:empty {
+		display: none;
+	}
+
+	.components-card__header:has(+ .components-card__body:empty) {
+		border-bottom: 0;
+	}
+}
+
+.graphek-cc-admin__section-description {
+	margin: 2px 0 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+// Privacy check.
+.graphek-cc-admin__check-actions,
+.graphek-cc-admin__check-single {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+}
+
+.graphek-cc-admin__check-actions .description {
+	align-self: center;
+}
+
+.graphek-cc-admin__check-single .components-base-control {
+	flex: 1 1 260px;
+	max-width: 420px;
+}
+
+// The help text sits below the field; the button aligns with the field.
+.graphek-cc-admin__check-single .components-button {
+	margin-bottom: 26px;
+}
+
+.graphek-cc-admin__check-summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 1.5em;
+	margin: 0;
+	font-weight: 600;
+
+	.components-spinner {
+		margin: 0;
+	}
+
+	// Hidden only visually while empty: the live region has to exist
+	// before it is filled.
+	&:empty {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+
+.graphek-cc-admin__check-pages,
+.graphek-cc-admin__check-list,
+.graphek-cc-admin__findings {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.graphek-cc-admin__check-pages li,
+.graphek-cc-admin__check-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin: 0 0 6px;
+	overflow-wrap: anywhere;
+}
+
+.graphek-cc-admin__check-error {
+	color: #b32d2e;
+}
+
+.graphek-cc-admin__check-heading {
+	margin: 0 0 8px;
+	font-size: 13px;
+
+	&:not(:first-child) {
+		margin-top: 16px;
+	}
+}
+
+.graphek-cc-admin__finding {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid #f0f0f1;
+	overflow-wrap: anywhere;
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+
+	> .components-button {
+		justify-self: start;
+	}
+}
+
+.graphek-cc-admin__finding-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin: 0;
+}
+
+.graphek-cc-admin__finding-note {
+	margin: 0;
+	color: #50575e;
+}
+
+.graphek-cc-admin__finding-urls {
+
+	summary {
+		width: fit-content;
+		cursor: pointer;
+		color: #50575e;
+		font-size: 12px;
+	}
+
+	ul {
+		margin: 6px 0 0;
+	}
+
+	li {
+		margin: 0 0 4px;
+	}
+}
+
+// Shortcodes below the save box (ShortcodeBox).
+.graphek-cc-shortcodes {
+
+	ul {
+		display: grid;
+		gap: 16px;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	p {
+		margin: 6px 0 0;
+	}
+}
+
+.graphek-cc-shortcodes__code {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 8px;
+
+	.components-button.is-small {
+		flex-shrink: 0;
+	}
+
+	code {
+		padding: 2px 6px;
+		font-size: 12px;
+	}
+}
+
+.graphek-cc-shortcodes__options {
+	color: #50575e;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+// Narrow screens: the save box sticks to the bottom edge and must stay small.
+// The box stays in the static sidebar of the developers tab.
+@media (max-width: 1280px) {
+
+	.graphek-cc-admin__sidebar:not(.graphek-cc-admin__sidebar--info) .graphek-cc-shortcodes {
+		display: none;
+	}
+}
