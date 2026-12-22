@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Graphek Cookie Consent
  * Description:       Lightweight, developer-friendly cookie consent banner based on orestbida/cookieconsent.
- * Version:           0.1.7
+ * Version:           0.1.8
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Graphek
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GRAPHEK_CC_VERSION', '0.1.7' );
+define( 'GRAPHEK_CC_VERSION', '0.1.8' );
 define( 'GRAPHEK_CC_FILE', __FILE__ );
 define( 'GRAPHEK_CC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GRAPHEK_CC_URL', plugin_dir_url( __FILE__ ) );

@@ -1,6 +1,6 @@
 {
   "name": "graphek-cookie-consent",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "description": "Lightweight cookie consent for WordPress, based on orestbida/cookieconsent.",
   "license": "GPL-2.0-or-later",

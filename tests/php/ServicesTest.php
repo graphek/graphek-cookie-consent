@@ -421,7 +421,35 @@ final class ServicesTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( ' src=', $html );
 		$this->assertSame( 2, substr_count( $html, 'type="text/plain"' ) );
 		$this->assertSame( 2, substr_count( $html, 'data-service="ga"' ) );
-		$this->assertStringContainsString( "gtag('js', new Date());", $html );
+		$this->assertStringContainsString( "gtag('js', new Date());\ngtag('config', \"G-ABC123\");", $html );
+	}
+
+	public function test_google_ads_gets_a_config_call_but_a_container_does_not(): void {
+		$ads = $this->snippet_output(
+			array(
+				'id'       => 'ads',
+				'template' => 'google-ads',
+				'enabled'  => true,
+				'category' => 'marketing',
+				'name'     => 'Google Ads',
+				'params'   => array( 'conversion_id' => 'AW-123456789' ),
+			)
+		);
+		$this->assertStringContainsString( "gtag('config', \"AW-123456789\");", $ads );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$container = $this->snippet_output(
+			array(
+				'id'       => 'gtm',
+				'template' => 'google-tag-manager',
+				'enabled'  => true,
+				'category' => 'analytics',
+				'name'     => 'Google Tag Manager',
+				'params'   => array( 'container_id' => 'GTM-ABC123' ),
+			)
+		);
+		$this->assertStringContainsString( 'gtm.js?id=GTM-ABC123', $container );
+		$this->assertStringNotContainsString( "gtag('config'", $container );
 	}
 
 	public function test_prints_matomo_and_meta_pixel_with_encoded_values(): void {

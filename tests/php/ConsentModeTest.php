@@ -246,6 +246,7 @@ final class ConsentModeTest extends WP_UnitTestCase {
 		$html = $this->output( $this->with_services( 'advanced' ), Snippets::class );
 
 		$this->assertStringContainsString( '<script async id="graphek-cookie-consent-ga-0" src="https://www.googletagmanager.com/gtm.js?id=G-ABC123"></script>', $html );
+		$this->assertStringContainsString( "gtag('config', \"G-ABC123\");", $html );
 		$this->assertStringNotContainsString( 'text/plain', $html );
 
 		// Google tags added by other code stay blocked: they may run before the default.

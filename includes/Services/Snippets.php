@@ -148,13 +148,13 @@ final class Snippets {
 
 		switch ( $service['template'] ) {
 			case 'google-analytics':
-				return self::google_tag( $params['measurement_id'] ?? '' );
+				return self::google_tag( $params['measurement_id'] ?? '', true );
 
 			case 'google-tag-manager':
-				return self::google_tag( $params['container_id'] ?? '' );
+				return self::google_tag( $params['container_id'] ?? '', false );
 
 			case 'google-ads':
-				return self::google_tag( $params['conversion_id'] ?? '' );
+				return self::google_tag( $params['conversion_id'] ?? '', true );
 
 			case 'matomo':
 				$url  = $params['tracker_url'] ?? '';
@@ -278,17 +278,28 @@ final class Snippets {
 	/**
 	 * Google tag (GA4, Tag Manager container or Google Ads), current official form.
 	 *
-	 * @param string $id Measurement or container ID.
+	 * Google's default snippet no longer contains gtag('config'), but still supports it. Some GA4
+	 * properties send no page views without it. Measured in 2026-12 with several IDs: none sent
+	 * page views twice, not even with a second gtag('config') for the same ID.
+	 *
+	 * @param string $id     Measurement, conversion or container ID.
+	 * @param bool   $config Whether to add gtag('config'), which containers do not need.
 	 * @return array<int, array<string, string>>
 	 */
-	private static function google_tag( string $id ): array {
+	private static function google_tag( string $id, bool $config ): array {
 		if ( '' === $id ) {
 			return array();
 		}
 
+		$code = "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());";
+
+		if ( $config ) {
+			$code .= "\ngtag('config', " . wp_json_encode( $id ) . ');';
+		}
+
 		return array(
 			array( 'src' => 'https://www.googletagmanager.com/gtm.js?id=' . rawurlencode( $id ) ),
-			array( 'code' => "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());" ),
+			array( 'code' => $code ),
 		);
 	}
 }

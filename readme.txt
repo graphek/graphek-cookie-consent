@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, gdpr, dsgvo, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,9 @@ The files in `build/` are generated from the readable source code in `src/`, whi
 8. The cookie table for the privacy policy, added with a shortcode.
 
 == Changelog ==
+
+= 0.1.8 =
+* Google Analytics and Google Ads: the tracking code now contains `gtag('config')`. Some GA4 properties did not record any page views without it.
 
 = 0.1.7 =
 * Withdrawing consent now stops scripts that are already running: the page is loaded again, in other open tabs as soon as the visitor returns to them.

@@ -252,7 +252,7 @@ final class ServiceCodeTest extends WP_UnitTestCase {
 
 	public function test_template_code_is_previewed_with_placeholders(): void {
 		$this->assertSame(
-			"<script src=\"https://www.googletagmanager.com/gtm.js?id=__GRAPHEK_CC_measurement_id__\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\n</script>",
+			"<script src=\"https://www.googletagmanager.com/gtm.js?id=__GRAPHEK_CC_measurement_id__\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', \"__GRAPHEK_CC_measurement_id__\");\n</script>",
 			Snippets::preview( 'google-analytics' )
 		);
 		// Readable: "/" unescaped, the URL parameter with its trailing slash.
