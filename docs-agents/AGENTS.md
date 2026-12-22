@@ -11,13 +11,16 @@ Working on the plugin's own code? Read `CONTRIBUTING.md` in the repository inste
 - Holds back scripts and iframes of configured **services** until the visitor accepts their
   **category**. Blocking happens in the page output (`type="text/plain"`) and is released in
   the browser, so it works with page caches. PHP never knows the visitor's choice.
+- Holds back external stylesheets, preloads and connection hints (`<link>`, `@import` at the
+  start of `<style>`) from the hosts of a service in the same way. The site's own stylesheets
+  always load, unless you set `data-category` on them. Not covered: `@import` inside CSS files and `url(…)` in CSS.
 - Replaces blocked iframes (YouTube, Maps, …) with a placeholder that loads them on demand.
 - Sends the choice to Google tags (Google Consent Mode v2) and logs it as proof of consent.
 
 ## Rules for agents
 
 1. **Prefer services over editing markup.** Add a service (from a template if one fits);
-   the plugin then blocks its scripts and iframes everywhere, lists it in the banner and
+   the plugin then blocks its scripts, iframes and stylesheets everywhere, lists it in the banner and
    deletes its cookies on rejection (not those a player like YouTube or Vimeo sets on its own
    domain).
 2. **Never pre-select optional categories** and never decide consent in PHP or with
@@ -29,9 +32,10 @@ Working on the plugin's own code? Read `CONTRIBUTING.md` in the repository inste
 5. **Verify** with a scan after every change: no external script or iframe should remain in
    `unblocked`. Items of services in a strictly necessary category are listed under
    `necessary`, not `unblocked`. `resources` lists external stylesheets, fonts, images and
-   media (`tag`: `stylesheet`, `font`, `image`, `media`, `connection`, `other`): the banner
-   does not block them; host them locally (fonts above all) or name the provider in the
-   privacy policy. `settings_link: false` means the page offers no way to reopen the cookie
+   media that load before consent (`tag`: `stylesheet`, `font`, `image`, `media`,
+   `connection`, `other`). Host them locally (fonts above all). If that is not possible and
+   the item has a `template` (e.g. `google-fonts`, `adobe-fonts`), add that service, so they
+   wait for consent; otherwise name the provider in the privacy policy. `settings_link: false` means the page offers no way to reopen the cookie
    settings: turn on `general.floating_button` or add `[graphek_cookie_settings]` or a link
    to `#cookie-settings` to the footer or menu.
 6. Do not change texts that work as they are: empty text fields show translated defaults in
@@ -62,7 +66,7 @@ Category `graphek-cookie-consent`:
 | `graphek-cookie-consent/add-service` | Add a service (`template`, `service`). |
 | `graphek-cookie-consent/update-service` | Change a service (`id`, `changes`). |
 | `graphek-cookie-consent/remove-service` | Remove a service (`id`). |
-| `graphek-cookie-consent/scan-page` | Blocked, unblocked and necessary scripts/iframes of a page (`url`), plus other external `resources` (stylesheets, fonts, images, media). |
+| `graphek-cookie-consent/scan-page` | Blocked, unblocked and necessary items of a page (`url`), plus other external `resources` (stylesheets, fonts, images, media). |
 
 ### WP-CLI
 
@@ -195,6 +199,10 @@ Attributes: `category` (comma-separated IDs), `heading` (`h2`–`h6`, default `h
 **Embedded media.** Iframes of services are blocked automatically and replaced by a
 placeholder. Exclude an element from automatic blocking with `data-graphek-cc-ignore`.
 
+**External stylesheets and fonts.** Add a service with their host. To hold back a single
+`<link>` or `<style>` with `@import`, set `data-category` (and `data-service`) on it. Visitors
+see the fallback fonts of the CSS until they accept, so check the page without consent.
+
 **Run a script only on withdrawal.** `data-category="!analytics"`.
 
 **Define categories or services in code** (not stored, not shown on the settings page):
@@ -227,7 +235,7 @@ log is validated against it. Locales the site does not offer are dropped.
 | `graphek_cc_settings` | Settings in effect (sanitized, never stored). |
 | `graphek_cc_enabled` | Whether banner and blocking run on the request. |
 | `graphek_cc_config` | Configuration passed to the library. |
-| `graphek_cc_blocking_rules` | Rules for blocking scripts and iframes. |
+| `graphek_cc_blocking_rules` | Rules for blocking scripts, iframes and external stylesheets. |
 | `graphek_cc_process_output` | Whether the page output is processed. |
 | `graphek_cc_service_templates` | Service templates. Set `loads_code` on parameters that decide whose JavaScript runs, and `own_domain` on templates whose cookies are set on the domain of the provider (listed, not deleted on the site). |
 | `graphek_cc_languages` | Languages the texts are maintained in (default: WPML, Polylang, TranslatePress, Weglot or the site language). |

@@ -195,7 +195,7 @@ final class Abilities {
 		$this->ability(
 			'scan-page',
 			__( 'Scan page', 'graphek-cookie-consent' ),
-			'Loads a page of this site as an anonymous visitor and lists blocked scripts and iframes and external ones that still load before consent, with the template that would block them. Items of active services in a strictly necessary category are listed separately under necessary. Other external resources the banner does not block (stylesheets, fonts, images, media, preconnect) are listed under resources with their kind. settings_link tells whether the page has an element that reopens the cookie settings (needed for withdrawing consent unless the floating button is on). A page cache may serve an older version.',
+			'Loads a page of this site as an anonymous visitor and lists what is blocked (scripts, iframes, external stylesheets) and external scripts and iframes that still load before consent, with the template that would block them. Items of active services in a strictly necessary category are listed separately under necessary. Other external resources that load before consent (stylesheets, fonts, images, media, preconnect) are listed under resources with their kind; those with a template can wait for consent if that service is added, hosting them locally is better. settings_link tells whether the page has an element that reopens the cookie settings (needed for withdrawing consent unless the floating button is on). A page cache may serve an older version.',
 			array(
 				'type'                 => 'object',
 				'additionalProperties' => false,

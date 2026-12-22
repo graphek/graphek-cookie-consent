@@ -72,6 +72,31 @@ test( 'items are merged per template or host across pages', () => {
 	assert.deepEqual( report.withoutBanner, [ 'Contact' ] );
 } );
 
+test( 'resources name the service that can hold them back', () => {
+	const { resources } = buildReport( [
+		{
+			title: 'Home',
+			result: {
+				banner: true,
+				resources: [
+					{ tag: 'font', url: 'https://use.typekit.net' },
+					{ tag: 'font', url: 'https://use.typekit.net/a.css', template: 'adobe-fonts' },
+					{ tag: 'stylesheet', url: 'https://cdn.example.net/a.css' },
+				],
+			},
+		},
+	] );
+
+	assert.deepEqual(
+		resources.map( ( group ) => [ group.host, group.template ] ),
+		[
+			[ 'use.typekit.net', 'adobe-fonts' ],
+			[ 'cdn.example.net', '' ],
+		]
+	);
+	assert.equal( coveringService( resources[ 0 ], [ { id: 'adobe-fonts', template: 'adobe-fonts' } ] )?.id, 'adobe-fonts' );
+} );
+
 test( 'pages with banner but without a way to reopen the settings are listed', () => {
 	const report = buildReport( [
 		{ title: 'Home', result: { banner: true, settings_link: true } },

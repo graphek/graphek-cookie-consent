@@ -6,7 +6,7 @@ A free, lightweight cookie consent banner for WordPress that runs on your own se
 
 ![Consent banner on a website](.wordpress-org/screenshot-1.png)
 
-- **Blocks until consent:** scripts and iframes in the HTML of your pages, whether they come from the theme, a page builder or another plugin. Works with page caches.
+- **Blocks until consent:** scripts, iframes and external stylesheets (e.g. web fonts) in the HTML of your pages, whether they come from the theme, a page builder or another plugin. Works with page caches.
 - **Service templates:** Google Analytics, Google Tag Manager, Matomo, Meta Pixel, YouTube, Vimeo, Google Maps, reCAPTCHA and many more, plus your own.
 - **Google Consent Mode v2:** basic or advanced.
 - **Privacy check and consent log:** finds what loads without consent, and stores each choice on your site without IP addresses.

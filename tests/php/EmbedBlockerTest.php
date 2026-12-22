@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests for the embed (iframe) blocker.
+ * Tests for the embed (iframe) blocker and the stylesheet blocker.
  *
  * @package Graphek\CookieConsent
  */
@@ -257,5 +257,125 @@ final class EmbedBlockerTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'data-service', $blocker->process( '<iframe src="https://www.google.com/search?q=maps"></iframe>' ) );
 		// The maps rule must not reach other services on the same host.
 		$this->assertStringNotContainsString( 'data-service', $blocker->process( '<iframe src="https://www.google.com/recaptcha/api2/anchor"></iframe>' ) );
+	}
+
+	private function style_blocker(): PageBlocker {
+		return new PageBlocker(
+			array(
+				array(
+					'category' => 'external',
+					'service'  => 'fonts',
+					'hosts'    => array( 'fonts.example.com', 'cdn.example.net/fonts/' ),
+				),
+				array(
+					'category' => 'external',
+					'service'  => 'local',
+					'hosts'    => array( 'example.org/matomo/' ),
+					'paths'    => array( '/matomo/' ),
+				),
+			),
+			'example.org'
+		);
+	}
+
+	public function test_external_links_of_a_service_are_held_back(): void {
+		foreach ( array(
+			'<link rel="stylesheet" href="https://fonts.example.com/css?a=1&amp;b=2" media="print" onload="this.media=\'all\'">',
+			'<link rel="preload" as="style" href="//fonts.example.com/css?a=1&amp;b=2">',
+			'<link rel="preconnect" href="https://fonts.example.com" crossorigin>',
+			'<link rel="dns-prefetch" href="//cdn.example.net">',
+			'<link rel="modulepreload" href="https://cdn.example.net/fonts/a.js">',
+			'<noscript><link rel="stylesheet" href="https://fonts.example.com/css"></noscript>',
+		) as $html ) {
+			$processor = new \WP_HTML_Tag_Processor( $this->style_blocker()->process( $html ) );
+			$original  = new \WP_HTML_Tag_Processor( $html );
+			$this->assertTrue( $processor->next_tag( 'LINK' ) );
+			$original->next_tag( 'LINK' );
+
+			$this->assertNull( $processor->get_attribute( 'href' ), $html );
+			$this->assertSame( $original->get_attribute( 'href' ), $processor->get_attribute( 'data-graphek-cc-url' ), $html );
+			$this->assertSame( 'external', $processor->get_attribute( 'data-category' ) );
+			$this->assertSame( 'fonts', $processor->get_attribute( 'data-service' ) );
+			$this->assertSame( $original->get_attribute( 'onload' ), $processor->get_attribute( 'onload' ) );
+			$this->assertSame( $original->get_attribute( 'rel' ), $processor->get_attribute( 'rel' ) );
+			// Optimization plugins must neither find an URL nor drop the tag.
+			$this->assertStringNotContainsString( 'href=', $processor->get_updated_html() );
+			$this->assertSame( '1', $processor->get_attribute( 'data-noptimize' ) );
+			$this->assertSame( '1', $processor->get_attribute( 'data-no-optimize' ) );
+		}
+	}
+
+	public function test_own_and_other_links_stay_untouched(): void {
+		foreach ( array(
+			'<link rel="stylesheet" href="/matomo/style.css">',
+			'<link rel="stylesheet" href="https://example.org/matomo/style.css">',
+			'<link rel="stylesheet" href="https://cdn.example.net/other/a.css">',
+			'<link rel="stylesheet" href="https://notfonts.example.com.example.net/a.css">',
+			'<link rel="icon" href="https://fonts.example.com/icon.png">',
+			'<link rel="canonical" href="https://fonts.example.com/">',
+			'<link rel="stylesheet" href="https://fonts.example.com/css" data-graphek-cc-ignore>',
+			'<link rel="stylesheet">',
+			'<style>.a{background:url(https://fonts.example.com/a.png)}</style>',
+			// Only valid before other rules, so browsers ignore these.
+			'<style>.a{color:red} @import url(https://fonts.example.com/css);</style>',
+			'<style>/* @import url(https://fonts.example.com/css); */ .a{color:red}</style>',
+			'<style data-graphek-cc-ignore>@import url(https://fonts.example.com/css);</style>',
+			'<style>@import "/matomo/style.css";</style>',
+		) as $html ) {
+			$this->assertSame( $html, $this->style_blocker()->process( $html ) );
+		}
+	}
+
+	public function test_the_owner_can_hold_back_a_link(): void {
+		$html = $this->style_blocker()->process( '<link rel="stylesheet" href="/maps.css" data-category="marketing">' );
+
+		$this->assertStringContainsString( 'data-graphek-cc-url="/maps.css"', $html );
+		$this->assertStringNotContainsString( ' href=', $html );
+		$this->assertStringContainsString( 'data-category="marketing"', $html );
+	}
+
+	public function test_blocking_links_twice_changes_nothing(): void {
+		$once = $this->style_blocker()->process( '<link rel="stylesheet" href="https://fonts.example.com/css"><style>@import "https://fonts.example.com/css";</style>' );
+
+		$this->assertStringContainsString( 'data-graphek-cc-url', $once );
+		$this->assertSame( $once, $this->style_blocker()->process( $once ) );
+	}
+
+	public function test_imports_are_held_back_in_place(): void {
+		if ( ! method_exists( \WP_HTML_Tag_Processor::class, 'set_modifiable_text' ) ) {
+			$this->markTestSkipped( 'Needs WordPress 6.7.' );
+		}
+
+		$css  = '@charset "utf-8"; /* a; */ @layer base, theme;'
+			. '@import url("https://fonts.example.com/css2?family=A:wght@400;700&display=swap") layer(base) screen;'
+			. '@import url(https://other.example.net/b.css);'
+			. "@IMPORT 'https://fonts.example.com/ä.css';"
+			. '@import url( https://fonts.example.com/c.css );'
+			. '@import url(" https://fonts.example.com/d.css");'
+			. '.a>.b{content:"@import"}';
+		$html = $this->style_blocker()->process( '<style id="x">' . $css . '</style><p>after</p><link rel="stylesheet" href="https://fonts.example.com/css">' );
+
+		$processor = new \WP_HTML_Tag_Processor( $html );
+		$processor->next_tag( 'STYLE' );
+
+		$this->assertSame(
+			'@charset "utf-8"; /* a; */ @layer base, theme;'
+			. '@import url("data:text/css,graphek-cc-import-0") layer(base) screen;'
+			. '@import url(https://other.example.net/b.css);'
+			. "@IMPORT 'data:text/css,graphek-cc-import-1';"
+			. '@import url( data:text/css,graphek-cc-import-2 );'
+			. '@import url("data:text/css,graphek-cc-import-3");'
+			. '.a>.b{content:"@import"}',
+			$processor->get_modifiable_text()
+		);
+
+		$imports = json_decode( $processor->get_attribute( 'data-graphek-cc-imports' ), true );
+		$this->assertSame(
+			array( 'https://fonts.example.com/css2?family=A:wght@400;700&display=swap', 'https://fonts.example.com/ä.css', 'https://fonts.example.com/c.css', 'https://fonts.example.com/d.css' ),
+			array_column( $imports, 'url' )
+		);
+		$this->assertSame( array( 'fonts', 'fonts', 'fonts', 'fonts' ), array_column( $imports, 'service' ) );
+		$this->assertStringContainsString( '<p>after</p><link', $html );
+		$this->assertStringContainsString( 'data-graphek-cc-url="https://fonts.example.com/css"', $html );
 	}
 }

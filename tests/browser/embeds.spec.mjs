@@ -1,5 +1,6 @@
 /**
- * Placeholders of blocked iframes (src/frontend/embeds.js).
+ * Placeholders of blocked iframes (src/frontend/embeds.js) and held back stylesheets
+ * (src/frontend/styles.js).
  *
  * The markup mimics the output of EmbedBlocker: URL attributes stashed as
  * data-graphek-cc-<attribute>, marker, category and service.
@@ -339,4 +340,133 @@ test( 'falls back to the default colors for missing or invalid values', async ( 
 		text: 'rgb(255, 255, 255)',
 		radius: '6.4px',
 	} );
+} );
+
+const FONTS = 'https://fonts.example';
+
+const heldLink = ( id, url, attributes = 'rel="stylesheet"' ) =>
+	`<link id="${ id }" ${ attributes } data-category="external" data-service="maps" data-graphek-cc-url="${ url }">`;
+
+const heldStyle = ( imports ) =>
+	`<style id="style" data-graphek-cc-imports='${ JSON.stringify(
+		imports
+	) }'>${ imports
+		.map(
+			( item, index ) =>
+				`@import url("data:text/css,graphek-cc-import-${ index }") screen;`
+		)
+		.join( '' ) }#text { color: rgb(1, 2, 3) }</style>`;
+
+const serveStyles = ( page ) =>
+	page.route( FONTS + '/**', ( route ) =>
+		route.fulfill( {
+			contentType: 'text/css',
+			headers: { 'Access-Control-Allow-Origin': '*' },
+			body: `#text { color: rgb(9, 9, 9); font-size: ${
+				route.request().url().endsWith( 'link.css' ) ? 31 : 30
+			}px }`,
+		} )
+	);
+
+const textStyle = ( page ) =>
+	page.locator( '#text' ).evaluate( ( element ) => {
+		const { color, fontSize } = window.getComputedStyle( element );
+		return [ color, fontSize ];
+	} );
+
+const accept = ( page, services ) =>
+	page.evaluate(
+		( list ) => window.CookieConsent.acceptService( list, 'external' ),
+		services
+	);
+
+test( 'stylesheets load after consent in place and go away on withdrawal', async ( {
+	page,
+} ) => {
+	const requests = [];
+	page.on( 'request', ( request ) => {
+		if ( request.url().startsWith( FONTS ) ) {
+			requests.push( request.url() );
+		}
+	} );
+
+	await openPage(
+		page,
+		'<p id="text">Text</p>',
+		heldLink( 'hint', FONTS, 'rel="preconnect"' ) +
+			heldLink(
+				'link',
+				FONTS + '/link.css',
+				`rel="stylesheet" media="print" onload="this.media='all'"`
+			) +
+			heldStyle( [
+				{
+					url: FONTS + '/import.css',
+					category: 'external',
+					service: 'youtube',
+				},
+				{
+					url: FONTS + '/other.css',
+					category: 'external',
+					service: 'recaptcha',
+				},
+			] )
+	);
+	await serveStyles( page );
+
+	expect( await textStyle( page ) ).toEqual( [ 'rgb(1, 2, 3)', '16px' ] );
+	expect( requests ).toEqual( [] );
+
+	// Only the link: the own style comes later and keeps its color.
+	await accept( page, [ 'maps' ] );
+	await expect
+		.poll( () => textStyle( page ) )
+		.toEqual( [ 'rgb(1, 2, 3)', '31px' ] );
+	await expect( page.locator( '#hint' ) ).toHaveAttribute( 'href', FONTS );
+	expect( requests ).toEqual( [ FONTS + '/link.css' ] );
+
+	// The import is part of the later style, but comes before its own rules.
+	await accept( page, [ 'maps', 'youtube' ] );
+	await expect
+		.poll( () => textStyle( page ) )
+		.toEqual( [ 'rgb(1, 2, 3)', '30px' ] );
+	expect( requests ).not.toContain( FONTS + '/other.css' );
+
+	await accept( page, [] );
+	await expect
+		.poll( () => textStyle( page ) )
+		.toEqual( [ 'rgb(1, 2, 3)', '16px' ] );
+	await expect( page.locator( '#link' ) ).not.toHaveAttribute( 'href' );
+
+	await accept( page, [ 'maps' ] );
+	await expect
+		.poll( () => textStyle( page ) )
+		.toEqual( [ 'rgb(1, 2, 3)', '31px' ] );
+} );
+
+test( 'stylesheets inserted later follow the stored choice', async ( {
+	page,
+} ) => {
+	await openPage( page, '<p id="text">Text</p>' );
+	await serveStyles( page );
+
+	const insert = ( html ) =>
+		page.evaluate(
+			( markup ) =>
+				document.body.insertAdjacentHTML( 'beforeend', markup ),
+			html
+		);
+
+	await insert( `<div>${ heldLink( 'link', FONTS + '/link.css' ) }</div>` );
+	await expect( page.locator( '#link' ) ).not.toHaveAttribute( 'href' );
+
+	await accept( page, [ 'maps' ] );
+	await expect
+		.poll( () => textStyle( page ) )
+		.toEqual( [ 'rgb(9, 9, 9)', '31px' ] );
+
+	await insert( heldLink( 'late', FONTS + '/late.css' ) );
+	await expect
+		.poll( () => textStyle( page ) )
+		.toEqual( [ 'rgb(9, 9, 9)', '30px' ] );
 } );

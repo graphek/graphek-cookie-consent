@@ -136,7 +136,7 @@ final class Schema {
 						),
 					),
 				),
-				'hosts'       => $list + array( 'description' => 'Blocks scripts and iframes from these hosts and their subdomains, optionally with a path prefix (www.googletagmanager.com/gtag/js).' ),
+				'hosts'       => $list + array( 'description' => 'Blocks scripts, iframes and stylesheets from these hosts and their subdomains, optionally with a path prefix (www.googletagmanager.com/gtag/js).' ),
 				'paths'       => $list + array( 'description' => 'Blocks scripts of this site whose path starts with one of these prefixes (/matomo/).' ),
 				'inline'      => $list + array( 'description' => 'Blocks inline scripts that contain one of these texts (fbq().' ),
 				'params'      => array(
@@ -193,7 +193,7 @@ final class Schema {
 				),
 				'auto_block'          => array(
 					'type'        => 'boolean',
-					'description' => 'Blocks scripts and iframes of configured services in the page output.',
+					'description' => 'Blocks scripts, iframes and external stylesheets of configured services in the page output.',
 				),
 				'consent_mode'        => array(
 					'type'        => 'string',

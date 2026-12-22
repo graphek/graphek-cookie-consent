@@ -313,6 +313,21 @@ Providers change their services. If something is outdated, please open an issue 
 - <https://developers.google.com/workspace/forms/api/guides>
 - <https://policies.google.com/privacy>
 
+## Google Fonts (`google-fonts`)
+
+- <https://policies.google.com/privacy?hl=en>
+- <https://policies.google.com/privacy/frameworks>
+- <https://developers.google.com/fonts/docs/getting_started>
+- <https://developers.google.com/fonts/docs/css2>
+- Host of the font files: stylesheets returned by `https://fonts.googleapis.com/css2`
+
+## Adobe Fonts (`adobe-fonts`)
+
+- <https://www.adobe.com/privacy/policies/adobe-fonts.html>
+- <https://www.adobe.com/privacy/policy.html>
+- <https://www.adobe.com/privacy/eudatatransfers.html>
+- Host `p.typekit.net`: imported by the stylesheets on `https://use.typekit.net`
+
 ## Trustpilot (`trustpilot`)
 
 - <https://help.trustpilot.com/s/article/Add-a-TrustBox-widget-using-Google-Tag-Manager?language=en_US>

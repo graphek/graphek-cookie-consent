@@ -326,6 +326,12 @@ export default function CheckTab( {
 	};
 
 	const advice = ( group ) => {
+		if ( group.template ) {
+			return __(
+				'Loaded without consent, so the provider receives the visitor’s IP address. If the license allows it, host the files on your own server. Otherwise add the service, so they wait for consent.',
+				'graphek-cookie-consent'
+			);
+		}
 		if ( group.font || group.tags.includes( 'font' ) ) {
 			return __(
 				'Fonts from another server: the visitor’s browser sends its IP address to the provider. Host the fonts on your own server; many themes and page builders have a setting for this.',
@@ -632,7 +638,7 @@ export default function CheckTab( {
 						'graphek-cookie-consent'
 					) }
 					description={ __(
-						'Fonts, stylesheets, images and media the cookie banner does not block. Each transfers the visitor’s IP address to the provider.',
+						'Fonts, stylesheets, images and media that load before the visitor chooses. Each transfers the visitor’s IP address to the provider.',
 						'graphek-cookie-consent'
 					) }
 				>
@@ -650,6 +656,11 @@ export default function CheckTab( {
 								<p className="graphek-cc-admin__finding-note">
 									{ advice( group ) }
 								</p>
+								{ group.template &&
+									action(
+										group,
+										`resource:${ group.host }`
+									) }
 							</li>
 						) ) }
 					</ul>

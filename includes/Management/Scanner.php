@@ -10,6 +10,7 @@ namespace Graphek\CookieConsent\Management;
 use Graphek\CookieConsent\Blocking\EmbedBlocker;
 use Graphek\CookieConsent\Blocking\Rules;
 use Graphek\CookieConsent\Blocking\ScriptBlocker;
+use Graphek\CookieConsent\Blocking\StyleBlocker;
 use Graphek\CookieConsent\Services\Services;
 use Graphek\CookieConsent\Services\Templates;
 use Graphek\CookieConsent\Settings\Settings;
@@ -23,8 +24,9 @@ defined( 'ABSPATH' ) || exit;
  * Reads the page as an anonymous visitor gets it (after this plugin blocked what it
  * knows) and lists blocked items and external scripts and iframes that still load before
  * consent, with the matching service template if there is one. Other external resources
- * (stylesheets, fonts, images, media, connections) are listed under "resources": they are
- * not subject to consent here, but transfer the visitor's IP address to the provider.
+ * (stylesheets, fonts, images, media, connections) are listed under "resources": they
+ * transfer the visitor's IP address to the provider. Those a service could hold back name
+ * the matching template.
  */
 final class Scanner {
 
@@ -134,7 +136,8 @@ final class Scanner {
 			'unblocked'     => array(),
 			// Items of services in strictly necessary categories: not blocked on purpose.
 			'necessary'     => array(),
-			// Other external resources, each URL once.
+			// Other external resources, each URL once; with template if a service could hold
+			// them back.
 			'resources'     => array(),
 		);
 		$resources = array();
@@ -151,18 +154,32 @@ final class Scanner {
 			} elseif ( 'IFRAME' === $tag ) {
 				$this->iframe( $processor, $templates, $result );
 			} else {
-				foreach ( $this->resources( $processor, $tag ) as $url => $kind ) {
-					$resources[ $url ] ??= $kind;
-				}
-			}
-		}
+				array_push( $result['blocked'], ...$this->held_back( $processor, $tag ) );
 
-		foreach ( $resources as $url => $kind ) {
-			$result['resources'][] = array(
-				'tag' => $kind,
-				'url' => (string) $url,
-			);
-		}
+				$blockable = self::blockable( $processor, $tag );
+
+				foreach ( $this->resources( $processor, $tag ) as $url => $kind ) {
+					$url       = (string) $url;
+					$can_wait  = in_array( $url, $blockable, true );
+					$necessary = $can_wait ? $this->necessary?->match_external( $url ) : null;
+
+					if ( null !== $necessary ) {
+						$item = $this->item( $kind, $url, $necessary['category'], $necessary['service'] );
+
+						if ( ! in_array( $item, $result['necessary'], true ) ) {
+							$result['necessary'][] = $item;
+						}
+						continue;
+					}
+
+					$template = $can_wait ? $templates->match_external( $url )['service'] ?? '' : '';
+
+					$resources[ $url ] ??= $this->item( $kind, $url, '', '', $template );
+				}
+			}//end if
+		}//end while
+
+		$result['resources'] = array_values( $resources );
 
 		return $result;
 	}
@@ -202,6 +219,94 @@ final class Scanner {
 	}
 
 	/**
+	 * Stylesheets and resource hints of a tag that wait for consent (see StyleBlocker).
+	 *
+	 * @param WP_HTML_Tag_Processor $processor Processor on a tag.
+	 * @param string                $tag       Tag name.
+	 * @return array<int, array<string, string>> Items.
+	 */
+	private function held_back( WP_HTML_Tag_Processor $processor, string $tag ): array {
+		if ( 'LINK' === $tag ) {
+			$url = $processor->get_attribute( StyleBlocker::URL );
+
+			return is_string( $url ) ? array(
+				$this->item( self::kind( $url, self::link_kind( $processor ) ), $url, (string) $processor->get_attribute( 'data-category' ), (string) $processor->get_attribute( 'data-service' ) ),
+			) : array();
+		}
+
+		$imports = 'STYLE' === $tag ? json_decode( (string) $processor->get_attribute( StyleBlocker::IMPORTS ), true ) : null;
+		$items   = array();
+
+		foreach ( is_array( $imports ) ? $imports : array() as $import ) {
+			if ( is_array( $import ) && is_string( $import['url'] ?? null ) ) {
+				$items[] = $this->item( self::kind( $import['url'], 'stylesheet' ), $import['url'], (string) ( $import['category'] ?? '' ), (string) ( $import['service'] ?? '' ) );
+			}
+		}
+
+		return $items;
+	}
+
+	/**
+	 * URLs of a tag that a service could hold back: files of <link> and @import rules at the
+	 * start of <style>. Connection hints are left out: the host alone does not tell which
+	 * service they belong to.
+	 *
+	 * @param WP_HTML_Tag_Processor $processor Processor on a tag.
+	 * @param string                $tag       Tag name.
+	 * @return array<int, string>
+	 */
+	private static function blockable( WP_HTML_Tag_Processor $processor, string $tag ): array {
+		$urls = array();
+
+		if ( 'LINK' === $tag && 'resource' === StyleBlocker::link_type( $processor ) ) {
+			$urls = array( (string) $processor->get_attribute( 'href' ) );
+		} elseif ( 'STYLE' === $tag ) {
+			$urls = array_column( StyleBlocker::imports( $processor ), 0 );
+		}
+
+		return array_map( static fn( string $url ): string => html_entity_decode( trim( $url ), ENT_QUOTES | ENT_HTML5 ), $urls );
+	}
+
+	/**
+	 * Kind of a link tag: stylesheet, connection, font, image, media, other; '' if the
+	 * browser loads nothing for it.
+	 *
+	 * @param WP_HTML_Tag_Processor $processor Processor on a LINK tag.
+	 */
+	private static function link_kind( WP_HTML_Tag_Processor $processor ): string {
+		$rel = (array) preg_split( '/\s+/', strtolower( (string) $processor->get_attribute( 'rel' ) ), -1, PREG_SPLIT_NO_EMPTY );
+		$as  = array(
+			'font'  => 'font',
+			'style' => 'stylesheet',
+			'image' => 'image',
+			'audio' => 'media',
+			'video' => 'media',
+			'track' => 'media',
+		);
+
+		return match ( true ) {
+			in_array( 'stylesheet', $rel, true ) => 'stylesheet',
+			'connection' === StyleBlocker::link_type( $processor ) => 'connection',
+			'resource' === StyleBlocker::link_type( $processor ) => $as[ strtolower( (string) $processor->get_attribute( 'as' ) ) ] ?? 'other',
+			// icon, apple-touch-icon(-precomposed), mask-icon.
+			array() !== array_filter( $rel, static fn( string $token ): bool => str_ends_with( $token, 'icon' ) || str_starts_with( $token, 'apple-touch-icon' ) ) => 'image',
+			default => '',
+		};
+	}
+
+	/**
+	 * Kind of a resource: everything from a web font service is a font.
+	 *
+	 * @param string $url  URL.
+	 * @param string $kind Kind by markup.
+	 */
+	private static function kind( string $url, string $kind ): string {
+		$host = strtolower( (string) wp_parse_url( str_starts_with( $url, '//' ) ? 'https:' . $url : $url, PHP_URL_HOST ) );
+
+		return in_array( $host, self::FONT_HOSTS, true ) ? 'font' : $kind;
+	}
+
+	/**
 	 * External resources of a tag other than scripts and iframes.
 	 *
 	 * @param WP_HTML_Tag_Processor $processor Processor on a tag.
@@ -214,8 +319,7 @@ final class Scanner {
 			$url = html_entity_decode( trim( $url ), ENT_QUOTES | ENT_HTML5 );
 
 			if ( '' !== $url && $this->is_external( $url ) && ! isset( $found[ $url ] ) ) {
-				$host          = strtolower( (string) wp_parse_url( str_starts_with( $url, '//' ) ? 'https:' . $url : $url, PHP_URL_HOST ) );
-				$found[ $url ] = in_array( $host, self::FONT_HOSTS, true ) ? 'font' : $kind;
+				$found[ $url ] = self::kind( $url, $kind );
 			}
 		};
 
@@ -225,26 +329,10 @@ final class Scanner {
 
 		switch ( $tag ) {
 			case 'LINK':
-				$rel  = (array) preg_split( '/\s+/', strtolower( (string) $processor->get_attribute( 'rel' ) ), -1, PREG_SPLIT_NO_EMPTY );
-				$href = (string) $processor->get_attribute( 'href' );
-				$as   = array(
-					'font'  => 'font',
-					'style' => 'stylesheet',
-					'image' => 'image',
-					'audio' => 'media',
-					'video' => 'media',
-					'track' => 'media',
-				);
+				$kind = self::link_kind( $processor );
 
-				if ( in_array( 'stylesheet', $rel, true ) ) {
-					$add( $href, 'stylesheet' );
-				} elseif ( array_intersect( $rel, array( 'preconnect', 'dns-prefetch' ) ) ) {
-					$add( $href, 'connection' );
-				} elseif ( array_intersect( $rel, array( 'preload', 'prefetch', 'modulepreload', 'prerender' ) ) ) {
-					$add( $href, $as[ strtolower( (string) $processor->get_attribute( 'as' ) ) ] ?? 'other' );
-				} elseif ( array_filter( $rel, static fn( string $token ): bool => str_ends_with( $token, 'icon' ) || str_starts_with( $token, 'apple-touch-icon' ) ) ) {
-					// icon, apple-touch-icon(-precomposed), mask-icon.
-					$add( $href, 'image' );
+				if ( '' !== $kind ) {
+					$add( (string) $processor->get_attribute( 'href' ), $kind );
 				}
 				break;
 
@@ -330,11 +418,11 @@ final class Scanner {
 			return array();
 		}
 
-		preg_match_all( '#(url\(\s*|@import\s+(?:url\(\s*)?)["\']?((?:https?:)?//[^"\')\s;]+)#i', $css, $found, PREG_SET_ORDER );
+		preg_match_all( '~(url\(\s*|@import\s*(?:url\(\s*)?)(?|"\s*((?:https?:)?//[^"]+)"|\'\s*((?:https?:)?//[^\']+)\'|((?:https?:)?//[^"\')\s]+))~i', $css, $found, PREG_SET_ORDER );
 
 		$urls = array();
 		foreach ( $found as $match ) {
-			$url       = $match[2];
+			$url       = trim( $match[2] );
 			$path      = (string) wp_parse_url( str_starts_with( $url, '//' ) ? 'https:' . $url : $url, PHP_URL_PATH );
 			$extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
 
@@ -436,7 +524,7 @@ final class Scanner {
 	}
 
 	/**
-	 * Adds an item that loads without consent: under "necessary" if a configured service in
+	 * Adds a script or iframe that loads without consent: under "necessary" if a configured service in
 	 * a strictly necessary category covers it, otherwise under "unblocked".
 	 *
 	 * @param array<string, mixed>       $result    Result, changed in place.
@@ -484,11 +572,11 @@ final class Scanner {
 	/**
 	 * One entry of the result.
 	 *
-	 * @param string $tag      script or iframe.
+	 * @param string $tag      script, iframe or the kind of a resource.
 	 * @param string $url      URL or "inline".
 	 * @param string $category Category it waits for (blocked items).
 	 * @param string $service  Service it waits for (blocked items).
-	 * @param string $template Template that would block it (unblocked items).
+	 * @param string $template Template that would block it (items that load).
 	 * @return array<string, string>
 	 */
 	private function item( string $tag, string $url, string $category, string $service, string $template = '' ): array {

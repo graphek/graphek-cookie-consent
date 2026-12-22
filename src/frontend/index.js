@@ -13,6 +13,7 @@ import { manageConsentMode } from './consent-mode';
 import { manageConsentLog } from './consent-log';
 import { exposeApi } from './api';
 import { manageForms } from './forms';
+import { manageStyles } from './styles';
 import { manageFloatingButton } from './floating-button';
 
 /**
@@ -85,6 +86,7 @@ if ( data && data.config ) {
 	const embeds = manageEmbeds( CookieConsent, data.embeds );
 	const elementor = manageElementor( embeds, data.embeds );
 	const forms = manageForms( CookieConsent, embeds, data.embeds );
+	const styles = manageStyles( embeds );
 
 	manageConsentMode( CookieConsent, data.consentMode );
 	// Before run(), so scripts released by run() can already use the API; listeners and
@@ -97,6 +99,7 @@ if ( data && data.config ) {
 		embeds.start();
 		elementor.start();
 		forms.start();
+		styles.start();
 		publicApi.start();
 		manageFloatingButton( CookieConsent, data.floating );
 	} );

@@ -698,6 +698,105 @@ final class ManagementTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $result['unblocked'] );
 	}
 
+	public function test_the_scanner_names_services_for_stylesheets(): void {
+		$html = '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&amp;display=swap">'
+			. '<link rel="preconnect" href="https://fonts.gstatic.com">'
+			. '<link rel="stylesheet" href="https://cdn.example.net/a.css">'
+			. '<link rel="stylesheet" data-graphek-cc-url="https://use.typekit.net/abc.css" data-category="external" data-service="adobe-fonts">'
+			. '<style data-graphek-cc-imports="[{&quot;url&quot;:&quot;https://cdn.example.net/x.css&quot;,&quot;category&quot;:&quot;external&quot;,&quot;service&quot;:&quot;x&quot;}]">@import "data:text/css,graphek-cc-import-0";</style>';
+
+		$result = ( new Scanner() )->scan( $html );
+
+		$this->assertSame(
+			array(
+				array(
+					'tag'      => 'font',
+					'url'      => 'https://fonts.googleapis.com/css?family=Roboto&display=swap',
+					'template' => 'google-fonts',
+				),
+				array(
+					'tag' => 'font',
+					'url' => 'https://fonts.gstatic.com',
+				),
+				array(
+					'tag' => 'stylesheet',
+					'url' => 'https://cdn.example.net/a.css',
+				),
+			),
+			$result['resources']
+		);
+		$this->assertSame(
+			array(
+				array(
+					'tag'      => 'font',
+					'url'      => 'https://use.typekit.net/abc.css',
+					'category' => 'external',
+					'service'  => 'adobe-fonts',
+				),
+				array(
+					'tag'      => 'stylesheet',
+					'url'      => 'https://cdn.example.net/x.css',
+					'category' => 'external',
+					'service'  => 'x',
+				),
+			),
+			$result['blocked']
+		);
+	}
+
+	public function test_the_scanner_names_services_for_imports(): void {
+		if ( ! method_exists( \WP_HTML_Tag_Processor::class, 'set_modifiable_text' ) ) {
+			$this->markTestSkipped( 'Needs WordPress 6.7.' );
+		}
+
+		$url    = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap';
+		$result = ( new Scanner() )->scan( '<style>@import url("' . $url . '");</style><style>@import \'' . $url . '\' screen;.a{color:red}</style>' );
+
+		$this->assertSame(
+			array(
+				array(
+					'tag'      => 'font',
+					'url'      => $url,
+					'template' => 'google-fonts',
+				),
+			),
+			$result['resources']
+		);
+	}
+
+	public function test_stylesheets_of_necessary_services_are_listed_as_necessary(): void {
+		$settings = new Settings();
+		$settings->save(
+			array(
+				'services' => array(
+					array(
+						'id'       => 'fonts',
+						'enabled'  => true,
+						'category' => 'necessary',
+						'name'     => 'Fonts',
+						'hosts'    => array( 'fonts.googleapis.com' ),
+					),
+				),
+			)
+		);
+
+		$link   = '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">';
+		$result = ( new Scanner( $settings ) )->scan( $link . $link );
+
+		$this->assertSame(
+			array(
+				array(
+					'tag'      => 'font',
+					'url'      => 'https://fonts.googleapis.com/css?family=Roboto',
+					'category' => 'necessary',
+					'service'  => 'fonts',
+				),
+			),
+			$result['necessary']
+		);
+		$this->assertSame( array(), $result['resources'] );
+	}
+
 	public function test_the_scanner_classifies_preloads_srcset_and_css_urls(): void {
 		$html = '<link rel="prefetch" href="https://a.example.net/next.html">'
 			. '<link rel="preload" as="style" href="https://a.example.net/p.css">'

@@ -7,10 +7,12 @@
 
 namespace Graphek\CookieConsent\Blocking;
 
+use WP_HTML_Tag_Processor;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Validated blocking rules. Decides which category and service a script or embed belongs to.
+ * Validated blocking rules. Decides which category and service a script, embed or stylesheet belongs to.
  */
 final class Rules {
 
@@ -57,6 +59,55 @@ final class Rules {
 	 * @return array{category: string, service: string}|null Matching rule or null.
 	 */
 	public function match_url( string $src ): ?array {
+		return $this->find( $src );
+	}
+
+	/**
+	 * Finds the rule for a resource that is only held back if it comes from another server
+	 * (stylesheets, resource hints). The site's own files never match.
+	 *
+	 * @param string $src       URL as found in the attribute (HTML entities are decoded).
+	 * @param bool   $host_only Ignore the path parts of the rules, for connection hints: they
+	 *                          only name the server.
+	 * @return array{category: string, service: string}|null Matching rule or null.
+	 */
+	public function match_external( string $src, bool $host_only = false ): ?array {
+		$url  = html_entity_decode( $src, ENT_QUOTES | ENT_HTML5 );
+		$host = strtolower( (string) wp_parse_url( str_starts_with( $url, '//' ) ? 'https:' . $url : $url, PHP_URL_HOST ) );
+
+		return '' === $host || $host === $this->site_host ? null : $this->find( $src, $host_only );
+	}
+
+	/**
+	 * Category and service the site owner set in the markup. They take precedence over the
+	 * rules and block an element even without a matching rule.
+	 *
+	 * @param WP_HTML_Tag_Processor $processor Processor on a tag.
+	 * @return array{category: string, service: string}|null
+	 */
+	public static function from_markup( WP_HTML_Tag_Processor $processor ): ?array {
+		$category = $processor->get_attribute( 'data-category' );
+
+		if ( ! is_string( $category ) || '' === trim( $category ) ) {
+			return null;
+		}
+
+		$service = $processor->get_attribute( 'data-service' );
+
+		return array(
+			'category' => trim( $category ),
+			'service'  => is_string( $service ) ? trim( $service ) : '',
+		);
+	}
+
+	/**
+	 * Finds the most specific rule for a URL, see match_url().
+	 *
+	 * @param string $src       URL as found in the attribute.
+	 * @param bool   $host_only Ignore the path parts of host rules.
+	 * @return array{category: string, service: string}|null Matching rule or null.
+	 */
+	private function find( string $src, bool $host_only = false ): ?array {
 		$url   = html_entity_decode( $src, ENT_QUOTES | ENT_HTML5 );
 		$url   = str_starts_with( $url, '//' ) ? 'https:' . $url : $url;
 		$host  = wp_parse_url( $url, PHP_URL_HOST );
@@ -82,7 +133,7 @@ final class Rules {
 
 			if ( '' !== $host ) {
 				foreach ( $rule['hosts'] as [ $rule_host, $rule_path ] ) {
-					if ( ( $host === $rule_host || str_ends_with( $host, '.' . $rule_host ) ) && self::matches_path( $path, $query, $rule_path ) ) {
+					if ( ( $host === $rule_host || str_ends_with( $host, '.' . $rule_host ) ) && ( $host_only || self::matches_path( $path, $query, $rule_path ) ) ) {
 						$matches[] = array( self::host_length( $rule_host ), strlen( $rule_path ) );
 					}
 				}

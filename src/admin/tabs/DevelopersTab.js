@@ -462,14 +462,14 @@ export default function DevelopersTab( { settings, language } ) {
 						[
 							'graphek_cc_blocking_rules',
 							__(
-								'Rules for blocking scripts and iframes.',
+								'Rules for blocking scripts, iframes and external stylesheets.',
 								'graphek-cookie-consent'
 							),
 						],
 						[
 							'graphek_cc_process_output',
 							__(
-								'Whether the page output is checked for scripts and iframes to block.',
+								'Whether the page output is checked for scripts, iframes and stylesheets to block.',
 								'graphek-cookie-consent'
 							),
 						],

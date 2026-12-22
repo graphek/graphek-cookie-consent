@@ -71,8 +71,7 @@ final class EmbedBlocker {
 
 		// A category set by the site owner takes precedence over the rules and blocks the
 		// iframe even without a matching rule, like data-category on scripts.
-		$owner = $this->owner_rule( $processor );
-		$rule  = $owner ?? $rule;
+		$rule = Rules::from_markup( $processor ) ?? $rule;
 
 		if ( null === $rule ) {
 			return;
@@ -94,27 +93,6 @@ final class EmbedBlocker {
 		if ( '' !== $rule['service'] ) {
 			$processor->set_attribute( 'data-service', $rule['service'] );
 		}
-	}
-
-	/**
-	 * Category and service set by the site owner in the markup.
-	 *
-	 * @param WP_HTML_Tag_Processor $processor Processor.
-	 * @return array{category: string, service: string}|null
-	 */
-	private function owner_rule( WP_HTML_Tag_Processor $processor ): ?array {
-		$category = $processor->get_attribute( 'data-category' );
-
-		if ( ! is_string( $category ) || '' === trim( $category ) ) {
-			return null;
-		}
-
-		$service = $processor->get_attribute( 'data-service' );
-
-		return array(
-			'category' => trim( $category ),
-			'service'  => is_string( $service ) ? trim( $service ) : '',
-		);
 	}
 
 	/**

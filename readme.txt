@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, gdpr, dsgvo, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,11 +106,15 @@ Yes. You can ask your agent, for example: "Check my home page for scripts that l
 
 = Does the plugin block scripts automatically? =
 
-Yes, for the services you add under Settings > Cookie Consent > Services. More than 40 templates cover, for example, Google Analytics, Google Tag Manager, Google Ads, Matomo, etracker, Meta Pixel, Microsoft Advertising, YouTube, Vimeo, Google Maps, reCAPTCHA, Calendly, Facebook, Instagram, Brevo, Mailchimp, Trustpilot and OpenStreetMap; each service can be adjusted or added from scratch. Developers can add further rules with the `graphek_cc_blocking_rules` filter. The plugin processes the complete page output, including scripts from themes, page builders and "custom code" areas, and holds matching scripts back until consent. Scripts are not removed, only neutralized. Scripts delayed by WP Rocket or LiteSpeed Cache are recognized as well. Add the attribute `data-graphek-cc-ignore` to a script to exclude it. Limit: HTML returned by admin-ajax.php or the REST API (for example popups or filters that fetch content on demand) does not pass through this processing, so scripts and iframes in it are not blocked. Pages fetched as a whole, as many "load more" buttons do, are processed. Scripts and iframes that a script of your theme or page builder creates in the browser, for example some map widgets and background videos, are not blocked either (Elementor videos are supported, see below). The Privacy check cannot see such content, so test it in the browser.
+Yes, for the services you add under Settings > Cookie Consent > Services. More than 40 templates cover, for example, Google Analytics, Google Tag Manager, Google Ads, Matomo, etracker, Meta Pixel, Microsoft Advertising, YouTube, Vimeo, Google Maps, reCAPTCHA, Calendly, Facebook, Instagram, Brevo, Mailchimp, Trustpilot and OpenStreetMap; each service can be adjusted or added from scratch. Developers can add further rules with the `graphek_cc_blocking_rules` filter. The plugin processes the complete page output, including scripts from themes, page builders and "custom code" areas, and holds matching scripts back until consent. Scripts are not removed, only neutralized. Scripts delayed by WP Rocket or LiteSpeed Cache are recognized as well. Add the attribute `data-graphek-cc-ignore` to a script to exclude it. Stylesheets and fonts from the hosts of a service wait for consent as well, see below. Limit: HTML returned by admin-ajax.php or the REST API (for example popups or filters that fetch content on demand) does not pass through this processing, so scripts and iframes in it are not blocked. Pages fetched as a whole, as many "load more" buttons do, are processed. Scripts and iframes that a script of your theme or page builder creates in the browser, for example some map widgets and background videos, are not blocked either (Elementor videos are supported, see below). The Privacy check cannot see such content, so test it in the browser.
 
 = Are videos, maps and other embeds blocked? =
 
 Yes. Iframes of configured services (for example YouTube, Vimeo, Google Maps) are held back and show a notice in their place with two buttons: load this content once, or always allow the service. This also covers iframes that are part of the delivered page but shown later, for example in popups, sliders or templates. For Elementor, the video widget, background videos and video lightboxes are supported. To exclude an iframe, add the attribute `data-graphek-cc-ignore`.
+
+= Can Google Fonts or Adobe Fonts wait for consent? =
+
+Yes. Add the service Google Fonts or Adobe Fonts. Stylesheets, preloads and connection hints from its servers in the HTML of the page are then held back, and visitors see the fallback fonts of your theme until they accept. If the license allows it, hosting the fonts on your own server is the better solution: everyone sees them and no data goes to the provider. Limits: `@import` rules inside CSS files and font files named directly in your CSS are not held back, and `@import` in a style tag needs WordPress 6.7 or later.
 
 = Which themes, page builders and cache plugins does it work with? =
 
@@ -188,6 +192,11 @@ The files in `build/` are generated from the readable source code in `src/`, whi
 8. The cookie table for the privacy policy, added with a shortcode.
 
 == Changelog ==
+
+= 0.1.5 =
+* Stylesheets, preloads and connection hints from the servers of a service now wait for consent as well, for example web fonts. The site's own stylesheets always load.
+* New service templates: Google Fonts and Adobe Fonts.
+* Privacy check: names the service that can hold back a stylesheet or font.
 
 = 0.1.4 =
 * 23 new service templates, for example Facebook, X and TikTok embeds, Microsoft Advertising, etracker, Mouseflow, Brevo, Mailchimp, ActiveCampaign, Trustpilot, Trusted Shops, Userlike, Intercom, Zendesk and Friendly Captcha.

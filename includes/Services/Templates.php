@@ -855,6 +855,31 @@ final class Templates {
 				'hosts'       => array( 'docs.google.com/forms/' ),
 				'inline'      => array(),
 			),
+			'google-fonts'          => $google + array(
+				'name'        => 'Google Fonts',
+				'group'       => 'tools',
+				'category'    => 'external',
+				'description' => __( 'Loads fonts from Google servers. Until consent, the website uses other fonts.', 'graphek-cookie-consent' ),
+				'cookies'     => array(),
+				// Stylesheets (/css, /css2, /icon) and the font files they load.
+				// phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Matching rule, not a remote asset.
+				'hosts'       => array( 'fonts.googleapis.com', 'fonts.gstatic.com' ),
+				'inline'      => array(),
+			),
+			'adobe-fonts'           => array(
+				'name'        => 'Adobe Fonts',
+				'group'       => 'tools',
+				'category'    => 'external',
+				'provider'    => 'Adobe Systems Software Ireland Limited, Ireland',
+				'privacy_url' => 'https://www.adobe.com/privacy/policies/adobe-fonts.html',
+				'description' => __( 'Loads fonts from Adobe servers. Until consent, the website uses other fonts.', 'graphek-cookie-consent' ),
+				'transfer'    => __( 'USA (Adobe Inc.). Adobe Inc. is certified under the EU-U.S. Data Privacy Framework.', 'graphek-cookie-consent' ),
+				// Adobe states that serving the fonts sets no cookies.
+				'cookies'     => array(),
+				// Web project stylesheet or script, and the stylesheet it imports.
+				'hosts'       => array( 'use.typekit.net', 'p.typekit.net' ),
+				'inline'      => array( 'Typekit.load' ),
+			),
 			'trustpilot'            => array(
 				'name'        => 'Trustpilot',
 				'group'       => 'tools',

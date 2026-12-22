@@ -300,7 +300,7 @@ final class ServicesTest extends WP_UnitTestCase {
 		remove_all_filters( 'graphek_cc_service_templates' );
 		$templates = Templates::all();
 
-		$this->assertCount( 46, $templates );
+		$this->assertCount( 48, $templates );
 
 		foreach ( $templates as $id => $template ) {
 			$this->assertSame( $id, $template['id'] );

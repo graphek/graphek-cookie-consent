@@ -12,7 +12,7 @@ use WP_HTML_Tag_Processor;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Walks the document once and hands scripts, iframes and Elementor markup to their blockers.
+ * Walks the document once and hands scripts, iframes, stylesheets and Elementor markup to their blockers.
  */
 final class PageBlocker {
 
@@ -38,6 +38,13 @@ final class PageBlocker {
 	private EmbedBlocker $embeds;
 
 	/**
+	 * Stylesheet blocker.
+	 *
+	 * @var StyleBlocker
+	 */
+	private StyleBlocker $styles;
+
+	/**
 	 * Elementor adapter.
 	 *
 	 * @var ElementorAdapter
@@ -47,7 +54,7 @@ final class PageBlocker {
 	/**
 	 * Markers of markup that may need processing, to skip documents without any.
 	 */
-	private const NEEDLES = array( '<script', '<iframe', 'data-elementor-lightbox', 'video.default', 'elementor-action' );
+	private const NEEDLES = array( '<script', '<iframe', '<link', '@import', 'data-elementor-lightbox', 'video.default', 'elementor-action' );
 
 	/**
 	 * Constructor.
@@ -59,6 +66,7 @@ final class PageBlocker {
 		$this->rules     = new Rules( $rules, $site_host );
 		$this->scripts   = new ScriptBlocker( $this->rules );
 		$this->embeds    = new EmbedBlocker( $this->rules );
+		$this->styles    = new StyleBlocker( $this->rules );
 		$this->elementor = new ElementorAdapter( $this->rules );
 	}
 
@@ -90,7 +98,7 @@ final class PageBlocker {
 		$processor = new WP_HTML_Tag_Processor( $html );
 
 		// Tags inside <template> are blocked as well. When the template is used later, the
-		// frontend releases them after consent (src/frontend/late-scripts.js, embeds.js).
+		// frontend releases them after consent (src/frontend/late-scripts.js, embeds.js, styles.js).
 		while ( $processor->next_tag() ) {
 			$tag = $processor->get_tag();
 
@@ -98,6 +106,10 @@ final class PageBlocker {
 				$this->scripts->block( $processor );
 			} elseif ( 'IFRAME' === $tag ) {
 				$this->embeds->block( $processor );
+			} elseif ( 'LINK' === $tag ) {
+				$this->styles->block_link( $processor );
+			} elseif ( 'STYLE' === $tag ) {
+				$this->styles->block_imports( $processor );
 			} else {
 				$this->elementor->block( $processor );
 			}

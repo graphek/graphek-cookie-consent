@@ -64,7 +64,8 @@ const entry = ( groups, key, fields ) => {
  * Merges the results of the scanned pages.
  *
  * Items that load without consent are grouped by the matching template, else by host.
- * Other external resources are grouped by host, blocked and necessary items by service.
+ * Other external resources are grouped by host, with the template that would hold them back
+ * if there is one; blocked and necessary items are grouped by service.
  *
  * @param {Array<{url: string, title: string, result?: Object}>} pages Pages; only those with a result count.
  * @return {{unblocked: Array<Object>, resources: Array<Object>, blocked: Array<Object>, necessary: Array<Object>, withoutBanner: Array<string>, withoutSettingsLink: Array<string>}} Report.
@@ -109,7 +110,9 @@ export function buildReport( pages ) {
 			const group = entry( resources, host, {
 				host,
 				font: FONT_HOSTS.includes( host ),
+				template: '',
 			} );
+			group.template ||= item.template ?? '';
 			addOnce( group.tags, item.tag );
 			addOnce( group.urls, item.url );
 			addOnce( group.pages, page.title );
@@ -168,7 +171,7 @@ export function isOnlyConnection( group ) {
  * The service that already covers an item that still loads, if any: one from the same
  * template, or a custom one listing the host.
  *
- * @param {Object}        group    Group of buildReport().unblocked.
+ * @param {Object}        group    Group of buildReport().unblocked or .resources.
  * @param {Array<Object>} services Services of the settings (unsaved changes included).
  * @return {Object|undefined} Service.
  */

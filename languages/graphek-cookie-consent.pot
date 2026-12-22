@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T10:33:07+00:00\n"
-"Project-Id-Version: Graphek Cookie Consent 0.1.4\n"
+"POT-Creation-Date: 2026-12-22T13:40:48+00:00\n"
+"Project-Id-Version: Graphek Cookie Consent 0.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/graphek-cookie-consent\n"
 "X-Domain: graphek-cookie-consent\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -120,9 +120,9 @@ msgid "List service templates"
 msgstr ""
 
 #: includes/Management/Abilities.php:131
-#: src/admin/components/ServiceGallery.js:96
-#: src/admin/components/ServiceGallery.js:216
-#: src/admin/components/ServiceGallery.js:229
+#: src/admin/components/ServiceGallery.js:97
+#: src/admin/components/ServiceGallery.js:217
+#: src/admin/components/ServiceGallery.js:230
 msgid "Add service"
 msgstr ""
 
@@ -285,16 +285,16 @@ msgstr ""
 msgid "Unknown service \"%1$s\". Existing: %2$s."
 msgstr ""
 
-#: includes/Management/Scanner.php:80
+#: includes/Management/Scanner.php:82
 msgid "Only pages of this site can be scanned."
 msgstr ""
 
-#: includes/Management/Scanner.php:85
+#: includes/Management/Scanner.php:87
 msgid "The page took too long to load."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: includes/Management/Scanner.php:113
+#: includes/Management/Scanner.php:115
 #, php-format
 msgid "The page returned HTTP status %d."
 msgstr ""
@@ -417,7 +417,7 @@ msgstr ""
 #: includes/Services/Templates.php:569
 #: includes/Services/Templates.php:570
 #: includes/Services/Templates.php:573
-#: includes/Services/Templates.php:924
+#: includes/Services/Templates.php:950
 msgctxt "cookie duration"
 msgid "6 months"
 msgstr ""
@@ -496,8 +496,8 @@ msgstr ""
 #: includes/Services/Templates.php:572
 #: includes/Services/Templates.php:698
 #: includes/Services/Templates.php:789
-#: includes/Services/Templates.php:925
-#: includes/Services/Templates.php:926
+#: includes/Services/Templates.php:951
+#: includes/Services/Templates.php:952
 msgctxt "cookie duration"
 msgid "Session"
 msgstr ""
@@ -575,7 +575,7 @@ msgstr ""
 
 #: includes/Services/Templates.php:382
 #: includes/Services/Templates.php:510
-#: includes/Services/Templates.php:942
+#: includes/Services/Templates.php:968
 msgctxt "cookie duration"
 msgid "7 days"
 msgstr ""
@@ -1083,84 +1083,96 @@ msgstr ""
 msgid "Shows embedded Google Forms."
 msgstr ""
 
-#: includes/Services/Templates.php:864
+#: includes/Services/Templates.php:862
+msgid "Loads fonts from Google servers. Until consent, the website uses other fonts."
+msgstr ""
+
+#: includes/Services/Templates.php:875
+msgid "Loads fonts from Adobe servers. Until consent, the website uses other fonts."
+msgstr ""
+
+#: includes/Services/Templates.php:876
+msgid "USA (Adobe Inc.). Adobe Inc. is certified under the EU-U.S. Data Privacy Framework."
+msgstr ""
+
+#: includes/Services/Templates.php:889
 msgid "Shows Trustpilot review widgets and can send review invitations."
 msgstr ""
 
-#: includes/Services/Templates.php:865
+#: includes/Services/Templates.php:890
 msgid "According to Trustpilot, data of European users is only transferred outside the EEA with a transfer mechanism approved by the European Commission; the countries are not named."
 msgstr ""
 
-#: includes/Services/Templates.php:878
+#: includes/Services/Templates.php:903
 msgid "Shows the Trustbadge and review widgets by Trusted Shops."
 msgstr ""
 
-#: includes/Services/Templates.php:891
+#: includes/Services/Templates.php:916
 msgid "Loads Elfsight widgets such as review or social media feeds."
 msgstr ""
 
-#: includes/Services/Templates.php:894
+#: includes/Services/Templates.php:919
 msgid "Prevents inflated view counts."
 msgstr ""
 
-#: includes/Services/Templates.php:907
+#: includes/Services/Templates.php:932
 msgid "Shows the live chat widget of Userlike (now Lime Connect)."
 msgstr ""
 
-#: includes/Services/Templates.php:921
+#: includes/Services/Templates.php:947
 msgid "Shows the live chat widget of tawk.to."
 msgstr ""
 
-#: includes/Services/Templates.php:922
+#: includes/Services/Templates.php:948
 msgid "USA (tawk.to inc.). tawk.to inc. is certified under the EU-U.S. Data Privacy Framework."
 msgstr ""
 
-#: includes/Services/Templates.php:924
+#: includes/Services/Templates.php:950
 msgid "Recognises returning visitors."
 msgstr ""
 
-#: includes/Services/Templates.php:925
+#: includes/Services/Templates.php:951
 msgid "Registers a new visitor only once."
 msgstr ""
 
-#: includes/Services/Templates.php:926
+#: includes/Services/Templates.php:952
 msgid "Prevents several tabs from connecting at the same time."
 msgstr ""
 
-#: includes/Services/Templates.php:938
+#: includes/Services/Templates.php:964
 msgid "Shows the Intercom Messenger for chat and support."
 msgstr ""
 
-#: includes/Services/Templates.php:939
+#: includes/Services/Templates.php:965
 msgid "USA (Intercom, Inc.). Intercom, Inc. is certified under the EU-U.S. Data Privacy Framework."
 msgstr ""
 
-#: includes/Services/Templates.php:941
+#: includes/Services/Templates.php:967
 msgid "Anonymous visitor identifier."
 msgstr ""
 
-#: includes/Services/Templates.php:942
+#: includes/Services/Templates.php:968
 msgid "Keeps track of sessions and gives access to previous conversations."
 msgstr ""
 
-#: includes/Services/Templates.php:943
+#: includes/Services/Templates.php:969
 msgctxt "cookie duration"
 msgid "270 days"
 msgstr ""
 
-#: includes/Services/Templates.php:943
+#: includes/Services/Templates.php:969
 msgid "Identifies the device used with the Messenger."
 msgstr ""
 
-#: includes/Services/Templates.php:955
+#: includes/Services/Templates.php:981
 msgid "Shows the Zendesk widget for chat and support."
 msgstr ""
 
-#: includes/Services/Templates.php:956
+#: includes/Services/Templates.php:982
 msgid "USA (Zendesk, Inc.). Zendesk, Inc. is certified under the EU-U.S. Data Privacy Framework."
 msgstr ""
 
-#: includes/Services/Templates.php:968
+#: includes/Services/Templates.php:994
 msgid "Protects forms against bots with a computing puzzle. Friendly Captcha states that it needs no consent banner, so it is not blocked."
 msgstr ""
 
@@ -1235,7 +1247,7 @@ msgid "Save selection"
 msgstr ""
 
 #: includes/Settings/Defaults.php:297
-#: src/admin/components/ServiceGallery.js:233
+#: src/admin/components/ServiceGallery.js:234
 msgid "Close"
 msgstr ""
 
@@ -1520,98 +1532,98 @@ msgstr ""
 msgid "Preview of the consent banner"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:20
+#: src/admin/components/ServiceGallery.js:21
 msgid "Statistics"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:21
+#: src/admin/components/ServiceGallery.js:22
 msgid "Marketing"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:22
+#: src/admin/components/ServiceGallery.js:23
 msgid "Videos, maps and social media"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:23
+#: src/admin/components/ServiceGallery.js:24
 msgid "Spam protection"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:24
+#: src/admin/components/ServiceGallery.js:25
 msgid "Forms, booking and other tools"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:55
+#: src/admin/components/ServiceGallery.js:56
 #: src/admin/tabs/CategoriesTab.js:191
 #: src/admin/tabs/ServicesTab.js:365
 #: src/admin/tabs/ServicesTab.js:562
 msgid "Name"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:56
+#: src/admin/components/ServiceGallery.js:57
 msgid "Shown to visitors in the cookie settings. Blocking rules, cookies and texts follow after adding."
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:66
+#: src/admin/components/ServiceGallery.js:67
 msgid "Advanced"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:71
+#: src/admin/components/ServiceGallery.js:72
 msgid "Service ID"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:74
+#: src/admin/components/ServiceGallery.js:75
 #: src/admin/tabs/CategoriesTab.js:350
 msgid "This ID already exists."
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:78
+#: src/admin/components/ServiceGallery.js:79
 msgid "Generated from the name. Lowercase letters, digits, hyphen and underscore. Used in data-service attributes; changing it later requires new consent."
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:89
+#: src/admin/components/ServiceGallery.js:90
 msgid "Back to templates"
 msgstr ""
 
 #. translators: %s: service name.
-#: src/admin/components/ServiceGallery.js:172
+#: src/admin/components/ServiceGallery.js:173
 #, js-format
 msgid "Service %s added."
 msgstr ""
 
 #. translators: %d: number of templates.
-#: src/admin/components/ServiceGallery.js:198
+#: src/admin/components/ServiceGallery.js:199
 #, js-format
 msgid "%d template found."
 msgid_plural "%d templates found."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/components/ServiceGallery.js:228
-#: src/admin/components/ServiceGallery.js:299
+#: src/admin/components/ServiceGallery.js:229
+#: src/admin/components/ServiceGallery.js:300
 msgid "Custom service"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:258
+#: src/admin/components/ServiceGallery.js:259
 msgid "Search templates"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:263
+#: src/admin/components/ServiceGallery.js:264
 msgid "Search by name, provider or domain"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:283
+#: src/admin/components/ServiceGallery.js:284
 msgid "There is no optional category. Add one in the Categories tab first: services that need consent must not go into a strictly necessary category."
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:305
+#: src/admin/components/ServiceGallery.js:306
 msgid "Enter name, provider and blocking rules yourself."
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:343
+#: src/admin/components/ServiceGallery.js:350
 msgid "already added"
 msgstr ""
 
-#: src/admin/components/ServiceGallery.js:371
+#: src/admin/components/ServiceGallery.js:380
 msgid "No template matches. Add the service as a custom service."
 msgstr ""
 
@@ -1783,8 +1795,8 @@ msgstr ""
 
 #. translators: %s: page titles, separated by commas.
 #: src/admin/tabs/CheckTab.js:83
-#: src/admin/tabs/CheckTab.js:688
-#: src/admin/tabs/CheckTab.js:719
+#: src/admin/tabs/CheckTab.js:699
+#: src/admin/tabs/CheckTab.js:730
 #, js-format
 msgid "On: %s"
 msgstr ""
@@ -1830,29 +1842,33 @@ msgid "Add as custom service"
 msgstr ""
 
 #: src/admin/tabs/CheckTab.js:330
-msgid "Fonts from another server: the visitor’s browser sends its IP address to the provider. Host the fonts on your own server; many themes and page builders have a setting for this."
+msgid "Loaded without consent, so the provider receives the visitor’s IP address. If the license allows it, host the files on your own server. Otherwise add the service, so they wait for consent."
 msgstr ""
 
 #: src/admin/tabs/CheckTab.js:336
+msgid "Fonts from another server: the visitor’s browser sends its IP address to the provider. Host the fonts on your own server; many themes and page builders have a setting for this."
+msgstr ""
+
+#: src/admin/tabs/CheckTab.js:342
 msgid "Only prepares a connection (preconnect or DNS prefetch). It usually belongs to one of the other entries and goes away with it."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:341
+#: src/admin/tabs/CheckTab.js:347
 msgid "Loaded without consent, so the provider receives the visitor’s IP address. Host the files on your own server, or name the provider in your privacy policy."
 msgstr ""
 
 #. translators: 1: number of checked pages, 2: number of pages.
-#: src/admin/tabs/CheckTab.js:352
+#: src/admin/tabs/CheckTab.js:358
 #, js-format
 msgid "Checking pages: %1$d of %2$d done …"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:359
+#: src/admin/tabs/CheckTab.js:365
 msgid "Looking for pages …"
 msgstr ""
 
 #. translators: %d: number of pages.
-#: src/admin/tabs/CheckTab.js:364
+#: src/admin/tabs/CheckTab.js:370
 #, js-format
 msgid "%d page checked."
 msgid_plural "%d pages checked."
@@ -1860,7 +1876,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of services or hosts.
-#: src/admin/tabs/CheckTab.js:374
+#: src/admin/tabs/CheckTab.js:380
 #, js-format
 msgid "%d item loads without consent."
 msgid_plural "%d items load without consent."
@@ -1868,7 +1884,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hosts.
-#: src/admin/tabs/CheckTab.js:384
+#: src/admin/tabs/CheckTab.js:390
 #, js-format
 msgid "Content from %d other server."
 msgid_plural "Content from %d other servers."
@@ -1876,98 +1892,98 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of pages.
-#: src/admin/tabs/CheckTab.js:395
+#: src/admin/tabs/CheckTab.js:401
 #, js-format
 msgid "%d page could not be checked."
 msgid_plural "%d pages could not be checked."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/tabs/CheckTab.js:417
+#: src/admin/tabs/CheckTab.js:423
 msgid "Check the site"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:418
+#: src/admin/tabs/CheckTab.js:424
 msgid "Loads pages of your site like a new visitor who has not chosen yet, and lists what comes from other servers. It reads the HTML of the page: what scripts load later is not seen."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:425
+#: src/admin/tabs/CheckTab.js:431
 msgid "The check uses the saved settings. Save your changes to check them."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:439
+#: src/admin/tabs/CheckTab.js:445
 msgid "Check site"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:442
+#: src/admin/tabs/CheckTab.js:448
 msgid "Home page, privacy policy, imprint, the latest post and recently changed pages."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:456
+#: src/admin/tabs/CheckTab.js:462
 msgid "Check a single page"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:460
+#: src/admin/tabs/CheckTab.js:466
 msgid "Path or address of a page of this site, e.g. /contact/."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:474
+#: src/admin/tabs/CheckTab.js:480
 msgid "Check page"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:479
+#: src/admin/tabs/CheckTab.js:485
 msgid "A page cache may still deliver older versions of a page. Clear it after saving."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:535
+#: src/admin/tabs/CheckTab.js:541
 msgid "waiting"
 msgstr ""
 
 #. translators: %s: page titles, separated by commas.
-#: src/admin/tabs/CheckTab.js:556
+#: src/admin/tabs/CheckTab.js:562
 #, js-format
 msgid "No banner on: %s. Is the banner switched off, or does a page cache deliver an older version?"
 msgstr ""
 
 #. translators: %s: page titles, separated by commas.
-#: src/admin/tabs/CheckTab.js:571
+#: src/admin/tabs/CheckTab.js:577
 #, js-format
 msgid "No link to the cookie settings found on: %s. Withdrawing consent must be as easy as giving it. Turn on the floating button in the General tab, or add the [graphek_cookie_settings] shortcode or a link to #cookie-settings to the footer or menu."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:583
+#: src/admin/tabs/CheckTab.js:589
 msgid "Loads without consent"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:587
+#: src/admin/tabs/CheckTab.js:593
 msgid "Scripts and embedded content from other servers that run before the visitor chooses. Add a service for each, so it waits for consent."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:595
+#: src/admin/tabs/CheckTab.js:601
 msgid "Nothing found on the checked pages: their scripts and embedded content from other servers wait for consent."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:599
+#: src/admin/tabs/CheckTab.js:605
 msgid "Nothing found: all scripts and embedded content from other servers wait for consent."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:630
+#: src/admin/tabs/CheckTab.js:636
 msgid "Other content from other servers"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:634
-msgid "Fonts, stylesheets, images and media the cookie banner does not block. Each transfers the visitor’s IP address to the provider."
+#: src/admin/tabs/CheckTab.js:640
+msgid "Fonts, stylesheets, images and media that load before the visitor chooses. Each transfers the visitor’s IP address to the provider."
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:664
+#: src/admin/tabs/CheckTab.js:675
 msgid "Handled by the banner"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:672
+#: src/admin/tabs/CheckTab.js:683
 msgid "Waits for consent"
 msgstr ""
 
-#: src/admin/tabs/CheckTab.js:703
+#: src/admin/tabs/CheckTab.js:714
 msgid "Strictly necessary, runs without consent"
 msgstr ""
 
@@ -2256,11 +2272,11 @@ msgid "Configuration passed to the library."
 msgstr ""
 
 #: src/admin/tabs/DevelopersTab.js:464
-msgid "Rules for blocking scripts and iframes."
+msgid "Rules for blocking scripts, iframes and external stylesheets."
 msgstr ""
 
 #: src/admin/tabs/DevelopersTab.js:471
-msgid "Whether the page output is checked for scripts and iframes to block."
+msgid "Whether the page output is checked for scripts, iframes and stylesheets to block."
 msgstr ""
 
 #: src/admin/tabs/DevelopersTab.js:478

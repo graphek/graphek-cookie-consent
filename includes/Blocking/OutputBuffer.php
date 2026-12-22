@@ -1,6 +1,6 @@
 <?php
 /**
- * Output buffer that applies script and embed blocking to the whole page.
+ * Output buffer that applies script, embed and stylesheet blocking to the whole page.
  *
  * @package Graphek\CookieConsent
  */
@@ -175,7 +175,7 @@ final class OutputBuffer {
 		$categories = array_column( $settings['categories'], 'read_only', 'id' );
 
 		/**
-		 * Filters the rules used to block scripts and iframes until consent.
+		 * Filters the rules used to block scripts, iframes and external stylesheets until consent.
 		 *
 		 * The rules of the configured services are passed in. Each rule: [
 		 *     'category' => 'analytics',               // Category ID from the settings.
@@ -184,7 +184,7 @@ final class OutputBuffer {
 		 *                                              // present on page load; iframes with an
 		 *                                              // unknown ID follow the category.
 		 *     'hosts'    => [ 'googletagmanager.com' ], // Hosts (incl. subdomains), optionally with path prefix.
-		 *                                              // Apply to script and iframe URLs.
+		 *                                              // Apply to script, iframe and external <link> and @import URLs.
 		 *     'paths'    => [ '/matomo/' ],             // Path prefixes of root-relative or same-origin URLs.
 		 *     'inline'   => [ 'gtag(' ],                // Substrings that identify inline scripts.
 		 * ]
